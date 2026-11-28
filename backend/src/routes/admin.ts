@@ -214,7 +214,7 @@ export async function adminRoutes(app: FastifyInstance, deps: AdminDeps): Promis
     };
   });
 
-  // --- Economia: os 67 negócios (dono, nível, ajudante, faixa visual) e o fluxo de moedas ---
+  // --- Economia: todos os negócios (dono, nível, ajudante, faixa visual) e o fluxo de moedas ---
   app.get("/economy", async () => {
     const at = now();
     const since = new Date(at.getTime() - 7 * DAY_MS);
@@ -336,6 +336,16 @@ export async function adminRoutes(app: FastifyInstance, deps: AdminDeps): Promis
     const season = seasonAt(at);
     const dayAgo = new Date(at.getTime() - DAY_MS);
     const weekAgo = new Date(at.getTime() - 7 * DAY_MS);
+    const evolutionGems = await db.walletLedger.aggregate({
+      where: {
+        currency: "GEMS",
+        reason: { startsWith: "evolution:" },
+        createdAt: { gt: weekAgo },
+        player: REAL_PLAYER,
+      },
+      _sum: { delta: true },
+      _count: { _all: true },
+    });
     const [seasonTop, evoTop, maps, helpers, invites, ads, challenges, prizes] = await Promise.all([
       db.$queryRaw<{ playerId: string; displayName: string; stars: number; coins: bigint }[]>`
         SELECT s.player_id AS "playerId", p.display_name AS "displayName", s.stars,
@@ -418,6 +428,8 @@ export async function adminRoutes(app: FastifyInstance, deps: AdminDeps): Promis
         .map((h) => ({ level: Math.max(1, h.managerLevel), helpers: h._count._all }))
         .sort((a, b) => a.level - b.level),
       invites: { redeemed: invites[0], rewarded: invites[1] },
+      // Diamantes pagos por evolução de negócio nos últimos 7 dias (1 por evolução).
+      evolutionGems7d: Number(evolutionGems._sum.delta ?? 0n),
       ads: {
         last24h: ads[0],
         last7d: ads[1],

@@ -570,6 +570,11 @@ function ProgressView(props: ViewProps) {
             `${fmt(data.invites.rewarded)} já renderam prêmio a quem convidou`,
           ],
           [
+            "Diamantes por evolução (7 dias)",
+            fmt(data.evolutionGems7d ?? 0),
+            "1 diamante a cada evolução de negócio",
+          ],
+          [
             "Desafios da semana",
             `${fmt(data.challenges.claimed)} resgatados`,
             `de ${fmt(data.challenges.created)} sorteados`,

@@ -22,18 +22,23 @@ const MAPS = [
   "Anéis de Saturno",
   "Planeta Gelatina",
   "Império Galáctico",
+  "Egito Antigo",
+  "Velho Oeste",
+  "Reino Medieval",
+  "Cidade dos Robôs",
+  "Reino das Nuvens",
 ];
 
 const FEATURES = [
   {
     icon: "/img/ui/icon_map.webp",
-    title: "20 mapas para conquistar",
-    text: "Da praia ao império galáctico, passando por piratas, dinossauros, doces, a Lua e Marte: cada mapa traz 12 negócios, duas ilhas de expansão e prédios que evoluem até o nível 100.",
+    title: "25 mapas para conquistar",
+    text: "Da praia ao Reino das Nuvens, passando por piratas, dinossauros, a Lua, Marte, o Egito Antigo e o Velho Oeste: cada mapa é uma ilha viva, com 12 negócios, carros e pessoas nas ruas. Evolua tudo até o nível 100 para abrir o próximo.",
   },
   {
     icon: "/img/ui/icon_helpers.webp",
-    title: "Ajudantes em todas as cidades",
-    text: "Contrate um ajudante para cada negócio: ele vende sozinho enquanto você joga em outro mapa ou fica fora do jogo.",
+    title: "Ajudantes que evoluem",
+    text: "Contrate um ajudante para cada negócio e evolua até o nível 10: o Vendedor rende mais, o Veloz acelera e o Noturno trabalha mais horas com o jogo fechado.",
   },
   {
     icon: "/img/ui/status_turbo.webp",
@@ -47,8 +52,8 @@ const FEATURES = [
   },
   {
     icon: "/img/ui/offer_lenda.webp",
-    title: "Ranking e ligas",
-    text: "Missões diárias, conquistas, evento de fim de semana e ligas Bronze, Prata, Ouro, Platina e Diamante.",
+    title: "Rankings, temporada e desafios",
+    text: "Ligas semanais, ranking de evolução, temporada de 20 dias com prêmios em diamantes, missões diárias, desafios da semana e 1 diamante a cada evolução.",
   },
   {
     icon: "/img/ui/offer_tesouro_real.webp",
@@ -59,12 +64,12 @@ const FEATURES = [
 
 const SHOTS = [
   ["01_praia", "A Ilha da Praia com os primeiros negócios"],
-  ["02_cidade", "A Cidade, com mercadinho, restaurante e shopping"],
+  ["02_cidade", "A Cidade, com carros e pessoas nas ruas"],
   ["03_mapas", "Os mapas do jogo"],
   ["04_missoes", "Missões diárias e baú de prêmios"],
   ["05_loja", "A Loja com auto-coleta, turbo e diamantes"],
   ["06_diario", "O prêmio diário de 7 dias"],
-  ["07_espaco", "O Centro Espacial, o último mapa"],
+  ["07_espaco", "O Centro Espacial"],
   ["08_serra", "A Serra"],
 ];
 
@@ -188,8 +193,8 @@ export default function Home() {
               <GooglePlayButton />
             </div>
             <ul className="chips" aria-label="Destaques">
-              <li>20 mapas</li>
-              <li>234 negócios</li>
+              <li>25 mapas</li>
+              <li>294 negócios</li>
               <li>Português · English · Español</li>
             </ul>
           </div>
@@ -285,7 +290,7 @@ export default function Home() {
             </li>
             <li>
               <span>3</span>
-              <strong>Libere os 20 mapas</strong> — {MAPS.join(", ")}.
+              <strong>Libere os 25 mapas</strong> — {MAPS.join(", ")}.
             </li>
           </ol>
         </div>

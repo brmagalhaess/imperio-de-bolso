@@ -304,6 +304,7 @@ export interface Progress {
   unlockedMaps: { maps: number | null; players: number }[];
   helperLevels: { level: number; helpers: number }[];
   invites: { redeemed: number; rewarded: number };
+  evolutionGems7d?: number;
   ads: {
     last24h: number;
     last7d: number;

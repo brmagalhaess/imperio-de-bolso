@@ -8,7 +8,7 @@ export const SITE = {
   name: "Império de Bolso",
   url: "https://imperio.crowntech.com.br",
   tagline:
-    "Comece com um carrinho de água na praia, contrate ajudantes e construa um império em 20 mapas — da praia ao Império Galáctico, passando por piratas, dinossauros, doces, a Lua e Marte.",
+    "Comece com um carrinho de água na praia, contrate ajudantes e construa um império em 25 mapas — da praia ao Reino das Nuvens, passando por piratas, dinossauros, a Lua, Marte, o Egito Antigo e o Velho Oeste.",
   description:
     "Jogo de construir negócios para celular: comece com um carrinho de água na praia, " +
     "contrate ajudantes e transforme a ilha em uma cidade inteira. Grátis para Android e iPhone.",
