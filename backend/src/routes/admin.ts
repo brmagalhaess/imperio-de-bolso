@@ -592,7 +592,7 @@ export async function adminRoutes(app: FastifyInstance, deps: AdminDeps): Promis
   const PlayersQuery = z.object({
     search: z.string().max(60).optional(),
     limit: z.coerce.number().int().min(1).max(200).default(50),
-    sort: z.enum(["recent", "seen", "stars"]).default("recent"),
+    sort: z.enum(["recent", "seen", "stars", "evo"]).default("recent"),
     /** "1" = só as contas da equipe (o único lugar onde elas aparecem). */
     staff: z.enum(["0", "1"]).default("0"),
   });
@@ -619,7 +619,9 @@ export async function adminRoutes(app: FastifyInstance, deps: AdminDeps): Promis
           ? { lastSeenAt: { sort: "desc", nulls: "last" } }
           : sort === "stars"
             ? { prestigeStars: "desc" }
-            : { createdAt: "desc" },
+            : sort === "evo"
+              ? { evoStars: { sort: "desc", nulls: "last" } }
+              : { createdAt: "desc" },
       take: limit,
       include: {
         wallet: true,
@@ -642,6 +644,8 @@ export async function adminRoutes(app: FastifyInstance, deps: AdminDeps): Promis
         staff: p.staff,
         platform: p.platform,
         appVersion: p.appVersion,
+        evoStars: p.evoStars ?? 0,
+        unlockedMaps: p.unlockedMaps,
       })),
     };
   });
@@ -713,8 +717,12 @@ export async function adminRoutes(app: FastifyInstance, deps: AdminDeps): Promis
           name: pb.business.name,
           district: pb.business.district,
           level: pb.level,
+          maxLevel: pb.business.maxLevel,
           helper: pb.managerUnlocked,
+          helperLevel: pb.managerUnlocked ? Math.max(1, pb.managerLevel) : 0,
         })),
+      evoStars: player.evoStars ?? 0,
+      unlockedMaps: player.unlockedMaps,
       ledger: ledger.map((l) => ({
         at: l.createdAt.toISOString(),
         currency: l.currency,

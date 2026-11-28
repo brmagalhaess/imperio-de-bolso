@@ -22,7 +22,13 @@ import {
   StoresSection,
   RevenueView,
 } from "./insights";
-import { Dashboard } from "./dashboard";
+import {
+  ago,
+  Dashboard,
+  PlayerMaps,
+  PlayerName,
+  PlayersSummary,
+} from "./dashboard";
 
 // Painel administrativo (docs/README.md §3; ADR 0021/0030): visão geral com tendências, receita,
 // economia, ranking, moderação, jogadores (com ações de suporte) e eventos.
@@ -901,7 +907,8 @@ function PlayersView(props: ViewProps) {
         <select value={sort} onChange={(e) => setSort(e.target.value)}>
           <option value="recent">Mais novos</option>
           <option value="seen">Jogaram por último</option>
-          <option value="stars">Mais estrelas</option>
+          <option value="evo">Mais evoluídos</option>
+          <option value="stars">Mais estrelas de investidor</option>
         </select>
         <select value={filter} onChange={(e) => setFilter(e.target.value)}>
           <option value="all">Todos</option>
@@ -929,58 +936,72 @@ function PlayersView(props: ViewProps) {
       ) : data.players.length === 0 ? (
         <p className="muted">Nenhum jogador encontrado.</p>
       ) : (
-        <table>
-          <thead>
-            <tr>
-              <th>Nome</th>
-              <th>Código</th>
-              <th>Criado</th>
-              <th>Último sinal</th>
-              <th>Aparelho</th>
-              <th>Mapa</th>
-              <th className="num">Moedas</th>
-              <th className="num">Diamantes</th>
-              <th className="num">Negócios</th>
-              <th className="num">⭐</th>
-              <th>Tutorial</th>
-              <th>Vinculada</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.players.map((p) => (
-              <tr
-                key={p.id}
-                className="clickable"
-                onClick={() => props.openPlayer(p.id)}
-              >
-                <td>
-                  {p.displayName}
-                  {p.staff ? <span className="muted"> · equipe</span> : null}
-                </td>
-                <td className="mono">{p.id.slice(0, 8).toUpperCase()}</td>
-                <td>{when(p.createdAt)}</td>
-                <td>{when(p.lastSeenAt)}</td>
-                <td>
-                  {p.platform === "ios"
-                    ? "🍎 iPhone"
-                    : p.platform === "android"
-                      ? "🤖 Android"
-                      : "—"}
-                  {p.appVersion ? (
-                    <span className="muted"> {p.appVersion}</span>
-                  ) : null}
-                </td>
-                <td>{districtName(p.currentDistrict)}</td>
-                <td className="num">{short(p.coins)}</td>
-                <td className="num">{fmt(p.gems)}</td>
-                <td className="num">{p.businesses}</td>
-                <td className="num">{p.prestigeStars || ""}</td>
-                <td>{p.tutorialCompleted ? "✓" : "—"}</td>
-                <td>{p.linked ? "✓" : ""}</td>
+        <>
+          <PlayersSummary rows={data.players} />
+          <table className="players">
+            <thead>
+              <tr>
+                <th>Jogador</th>
+                <th>Visto</th>
+                <th>Aparelho</th>
+                <th>Mapa atual</th>
+                <th className="num">⭐ Evolução</th>
+                <th className="num">Mapas</th>
+                <th className="num">Negócios</th>
+                <th className="num">Moedas</th>
+                <th className="num">Diamantes</th>
+                <th>Conta</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {data.players.map((p) => (
+                <tr
+                  key={p.id}
+                  className="clickable"
+                  onClick={() => props.openPlayer(p.id)}
+                >
+                  <td>
+                    <PlayerName
+                      name={p.displayName}
+                      code={p.id.slice(0, 8).toUpperCase()}
+                      lastSeenAt={p.lastSeenAt}
+                      staff={p.staff}
+                    />
+                  </td>
+                  <td title={when(p.lastSeenAt)}>
+                    {ago(p.lastSeenAt, new Date().toISOString())}
+                    <small className="muted block">
+                      criado {new Date(p.createdAt).toLocaleDateString("pt-BR")}
+                    </small>
+                  </td>
+                  <td>
+                    {p.platform === "ios"
+                      ? "🍎 iPhone"
+                      : p.platform === "android"
+                        ? "🤖 Android"
+                        : "—"}
+                    {p.appVersion ? (
+                      <small className="muted block">{p.appVersion}</small>
+                    ) : null}
+                  </td>
+                  <td>{districtName(p.currentDistrict)}</td>
+                  <td className="num">{fmt(p.evoStars ?? 0)}</td>
+                  <td className="num">
+                    {p.unlockedMaps ? `${p.unlockedMaps}/25` : "—"}
+                  </td>
+                  <td className="num">{p.businesses}</td>
+                  <td className="num">{short(p.coins)}</td>
+                  <td className="num">{fmt(p.gems)}</td>
+                  <td>
+                    {p.tutorialCompleted ? "" : "📘 tutorial "}
+                    {p.linked ? "🔗 " : ""}
+                    {p.prestigeStars ? `🌟 ${p.prestigeStars}` : ""}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
       )}
     </>
   );
@@ -1036,9 +1057,6 @@ function PlayerView({
         <p className="muted">Carregando…</p>
       </>
     );
-  const byDistrict = Object.keys(DISTRICT_NAMES)
-    .map((d) => [d, data.businesses.filter((b) => b.district === d)] as const)
-    .filter(([, list]) => list.length > 0);
   return (
     <>
       <div className="toolbar">
@@ -1119,20 +1137,15 @@ function PlayerView({
           ))}
         </div>
       )}
-      <h2>Negócios ({data.businesses.length})</h2>
-      {byDistrict.map(([d, list]) => (
-        <div key={d} className="district">
-          <strong>{districtName(d)}</strong>
-          <div className="chips">
-            {list.map((b) => (
-              <span key={b.slug} className="chip">
-                {b.name} · nv {b.level}
-                {b.helper ? " · 👷" : ""}
-              </span>
-            ))}
-          </div>
-        </div>
-      ))}
+      <h2>
+        Progresso por mapa · ⭐ {fmt(data.evoStars ?? 0)} ·{" "}
+        {data.unlockedMaps ?? 1} de 25 mapas abertos
+      </h2>
+      <PlayerMaps
+        businesses={data.businesses}
+        unlocked={data.unlockedMaps}
+        mapNames={DISTRICT_NAMES}
+      />
       <h2>Últimas 100 movimentações (ledger)</h2>
       <table>
         <thead>

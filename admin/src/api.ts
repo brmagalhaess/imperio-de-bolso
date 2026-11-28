@@ -153,6 +153,8 @@ export interface PlayerRow {
   staff: boolean;
   platform: string | null;
   appVersion: string | null;
+  evoStars?: number;
+  unlockedMaps?: number | null;
 }
 
 export interface PlayerDetail {
@@ -191,8 +193,12 @@ export interface PlayerDetail {
     name: string;
     district: string;
     level: number;
+    maxLevel?: number;
     helper: boolean;
+    helperLevel?: number;
   }[];
+  evoStars?: number;
+  unlockedMaps?: number | null;
   ledger: {
     at: string;
     currency: string;

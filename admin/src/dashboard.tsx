@@ -622,3 +622,162 @@ export function Dashboard(
     </>
   );
 }
+
+// --- Jogadores: resumo da lista e progresso mapa a mapa (painel v4) ---
+
+const EVOLUTION_LEVELS = [1, 10, 25, 50, 100];
+const evolutionOf = (level: number) =>
+  EVOLUTION_LEVELS.filter((l) => level >= l).length;
+const ONLINE_MS = 2 * 60_000;
+
+export const isOnline = (lastSeenAt: string | null) =>
+  !!lastSeenAt && Date.now() - Date.parse(lastSeenAt) < ONLINE_MS;
+
+/** Nome com avatar, bolinha de online e código do jogador. */
+export function PlayerName(props: {
+  name: string;
+  code: string;
+  lastSeenAt: string | null;
+  staff?: boolean;
+}) {
+  return (
+    <span className="player-name">
+      <span className="avatar">
+        {props.name.slice(0, 1).toUpperCase()}
+        {isOnline(props.lastSeenAt) && <i className="online-dot" />}
+      </span>
+      <span>
+        <b>{props.name}</b>
+        {props.staff ? <span className="muted"> · equipe</span> : null}
+        <small className="mono muted">{props.code}</small>
+      </span>
+    </span>
+  );
+}
+
+/** Faixa de resumo acima da lista de jogadores. */
+export function PlayersSummary(props: {
+  rows: {
+    lastSeenAt: string | null;
+    platform: string | null;
+    unlockedMaps?: number | null;
+    evoStars?: number;
+    linked: boolean;
+  }[];
+}) {
+  const r = props.rows;
+  const day = r.filter(
+    (p) => p.lastSeenAt && Date.now() - Date.parse(p.lastSeenAt) < 86_400_000,
+  ).length;
+  const maps = r.filter((p) => p.unlockedMaps);
+  const avg = maps.length
+    ? sum(maps.map((p) => p.unlockedMaps ?? 0)) / maps.length
+    : 0;
+  const items: [string, string, string][] = [
+    ["Na lista", num(r.length), "jogadores carregados"],
+    [
+      "Online agora",
+      num(r.filter((p) => isOnline(p.lastSeenAt)).length),
+      `${num(day)} nas últimas 24 h`,
+    ],
+    [
+      "Aparelhos",
+      `🍎 ${num(r.filter((p) => p.platform === "ios").length)} · 🤖 ${num(r.filter((p) => p.platform === "android").length)}`,
+      "iPhone · Android",
+    ],
+    [
+      "Mapas abertos (média)",
+      avg ? avg.toFixed(1).replace(".", ",") : "—",
+      `maior: ${Math.max(0, ...r.map((p) => p.unlockedMaps ?? 0))} de 25`,
+    ],
+    [
+      "Estrelas de evolução",
+      num(sum(r.map((p) => p.evoStars ?? 0))),
+      `${num(r.filter((p) => p.linked).length)} com conta vinculada`,
+    ],
+  ];
+  return (
+    <section className="summary-strip">
+      {items.map(([label, value, hint]) => (
+        <div key={label}>
+          <span>{label}</span>
+          <strong>{value}</strong>
+          <small className="muted">{hint}</small>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+/** Progresso do jogador mapa a mapa: quanto falta para o nível 100 e as estrelas. */
+export function PlayerMaps(props: {
+  businesses: {
+    slug: string;
+    name: string;
+    district: string;
+    level: number;
+    maxLevel?: number;
+    helper: boolean;
+    helperLevel?: number;
+  }[];
+  unlocked: number | null | undefined;
+  mapNames: Record<string, string>;
+}) {
+  const order = Object.keys(props.mapNames);
+  const rows = order
+    .map((d, i) => ({
+      d,
+      i,
+      list: props.businesses.filter((b) => b.district === d),
+      total: d === "praia" ? 6 : 12,
+    }))
+    .filter((m) => m.list.length > 0 || m.i < (props.unlocked ?? 1));
+  if (rows.length === 0) return <p className="muted">Nenhum negócio ainda.</p>;
+  return (
+    <div className="maps-progress">
+      {rows.map((m) => {
+        const maxed = m.list.filter(
+          (b) => b.level >= (b.maxLevel ?? 100),
+        ).length;
+        const stars = sum(m.list.map((b) => evolutionOf(b.level)));
+        const done = sum(m.list.map((b) => b.level)) / (m.total * 100);
+        return (
+          <div className="map-row" key={m.d}>
+            <div className="map-row-head">
+              <b>
+                <i>{m.i + 1}</i>
+                {props.mapNames[m.d]}
+              </b>
+              <span className="muted">
+                {m.list.length}/{m.total} negócios · {maxed}/{m.total} no nível
+                100 · ⭐ {stars}/{m.total * 5}
+              </span>
+              <strong className={maxed === m.total ? "up" : ""}>
+                {maxed === m.total
+                  ? "✓ completo"
+                  : `${Math.round(done * 100)}%`}
+              </strong>
+            </div>
+            <div className="funnel-bar">
+              <span style={{ width: `${Math.max(1, done * 100)}%` }} />
+            </div>
+            {m.list.length > 0 && (
+              <div className="chips">
+                {m.list.map((b) => (
+                  <span
+                    key={b.slug}
+                    className={`chip evo${evolutionOf(b.level)}`}
+                    title={`${evolutionOf(b.level)} de 5 evoluções`}
+                  >
+                    {b.name} · nv {b.level}
+                    {b.helper ? ` · 👷${b.helperLevel ?? 1}` : ""}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
