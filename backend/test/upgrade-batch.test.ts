@@ -80,3 +80,38 @@ describe("evolução em lote (toques rápidos viram um comando só)", () => {
     expect(new Date(r.json().turboUntil).getTime()).toBe(ctx.clock.now.getTime() + 2 * 3_600_000);
   });
 });
+
+describe("evolução por nível-alvo (jogo 1.2.1+: nada se perde ao fechar o jogo)", () => {
+  it("leva cada negócio ao alvo, repetir não cobra de novo e sem saldo sobe o que couber", async () => {
+    ctx = await createTestContext();
+    const g = await newGuest(ctx.app);
+    await setCoins(ctx.db, g.playerId, 10n ** 9n);
+    await post(ctx.app, g, "/businesses/purchase", { businessSlug: "agua" });
+    await post(ctx.app, g, "/businesses/purchase", { businessSlug: "pipoca" });
+    const items = [
+      { businessSlug: "agua", level: 12 },
+      { businessSlug: "pipoca", level: 5 },
+      { businessSlug: "sorveteria", level: 9 }, // não comprado: ignorado
+    ];
+    const r = await post(ctx.app, g, "/businesses/upgrade-to", { items });
+    expect(r.statusCode).toBe(200);
+    expect(r.json().applied).toEqual([
+      { slug: "agua", level: 12, levels: 11 },
+      { slug: "pipoca", level: 5, levels: 4 },
+    ]);
+    expect(r.json().gemsEarned).toBe(1); // água passou do nível 10
+    const coins = await coinsOf(ctx.db, g.playerId);
+    // O jogo reenvia o mesmo pedido ao reabrir (chave nova): nada muda, nada é cobrado.
+    const again = await post(ctx.app, g, "/businesses/upgrade-to", { items });
+    expect(again.json().applied.map((a: { levels: number }) => a.levels)).toEqual([0, 0]);
+    expect(await coinsOf(ctx.db, g.playerId)).toBe(coins);
+    // Sem saldo para tudo: sobe o que couber, sem erro.
+    const def = await ctx.db.businessDefinition.findUniqueOrThrow({ where: { slug: "agua" } });
+    await setCoins(ctx.db, g.playerId, nextUpgradeCost(def, 12)! + nextUpgradeCost(def, 13)!);
+    const part = await post(ctx.app, g, "/businesses/upgrade-to", {
+      items: [{ businessSlug: "agua", level: 40 }],
+    });
+    expect(part.json().applied).toEqual([{ slug: "agua", level: 14, levels: 2 }]);
+    expect(await coinsOf(ctx.db, g.playerId)).toBe(0n);
+  });
+});

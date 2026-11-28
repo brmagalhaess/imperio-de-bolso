@@ -64,6 +64,12 @@ func upgrade(slug: String, times := 1) -> Dictionary:
 	return await _command("/businesses/upgrade", body)
 
 
+## Evoluções em lote por nível-alvo: [{businessSlug, level}]. Repetir é seguro (o servidor
+## ignora o que já está no alvo), então o jogo pode reenviar ao reabrir.
+func upgrade_to(items: Array) -> Dictionary:
+	return await _command("/businesses/upgrade-to", {"items": items})
+
+
 func collect(slug := "") -> Dictionary:
 	return await _command("/production/collect", {"businessSlug": slug} if slug != "" else {})
 

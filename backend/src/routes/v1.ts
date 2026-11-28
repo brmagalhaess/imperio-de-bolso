@@ -59,6 +59,7 @@ import {
   enterDistrict,
   getPlayerState,
   hireManager,
+  upgradeBusinessesTo,
   upgradeManager,
   listBusinesses,
   purchaseBusiness,
@@ -296,6 +297,30 @@ export async function v1Routes(app: FastifyInstance, deps: V1Deps): Promise<void
     }).parse(request.body);
     return command(request, reply, "businesses.upgrade", (at) =>
       upgradeBusiness(businessSlug, at, times ?? 1),
+    );
+  });
+
+  // Evoluções em lote por nível-alvo (repetir é seguro): o jogo reenvia ao reabrir o que ficou
+  // pendente, então nada se perde se ele for fechado logo depois dos toques.
+  app.post("/businesses/upgrade-to", { preHandler: authenticate }, async (request, reply) => {
+    const { items } = z
+      .object({
+        items: z
+          .array(
+            z.object({
+              businessSlug: z.string().min(1).max(60),
+              level: z.number().int().min(2).max(1000),
+            }),
+          )
+          .min(1)
+          .max(80),
+      })
+      .parse(request.body);
+    return command(request, reply, "businesses.upgrade-to", (at) =>
+      upgradeBusinessesTo(
+        items.map((i) => ({ slug: i.businessSlug, level: i.level })),
+        at,
+      ),
     );
   });
 

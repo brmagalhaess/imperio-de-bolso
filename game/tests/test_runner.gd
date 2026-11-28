@@ -44,6 +44,20 @@ func _unit_tests() -> void:
 	check(GS._num(1.725e22).length() == 23 and not GS._num(1.725e22).begins_with("-"), "previsão: número enorme sem estouro")
 	check(preload("res://scripts/big.gd").cmp(GS._cost(1.5e22 * 1.15), "17250000000000000000000") >= 0, "previsão: preço enorme nunca abaixo do exato")
 	check(GS._cost(287.5) == "288", "previsão: preço pequeno igual ao servidor")
+	# Evoluções pendentes gravadas no aparelho: só as do jogador atual voltam.
+	var keep_state: Dictionary = GameState.state
+	GameState.state = {"player": {"id": "jogador-teste"}, "businesses": [{"slug": "agua", "owned": true, "level": 3}]}
+	GameState._unsaved = {"agua": 7}
+	GameState._save_unsaved()
+	GameState._unsaved = {}
+	GameState._load_unsaved()
+	check(int(GameState._unsaved.get("agua", 0)) == 7, "evoluções pendentes voltam do aparelho ao reabrir")
+	GameState.state.player["id"] = "outro"
+	GameState._load_unsaved()
+	check(GameState._unsaved.is_empty() and not FileAccess.file_exists(GameState.UNSAVED_PATH),
+			"pendências de outra conta são descartadas")
+	GameState.state = keep_state
+
 	check(Fmt.coins("0") == "0", "coins 0")
 	check(Fmt.coins("100") == "100", "coins 100")
 	check(Fmt.coins("1000") == "1.000", "coins 1.000")
@@ -825,6 +839,37 @@ func _integration_test() -> void:
 	Api._token = ""
 	check(await GameState.boot(), "reconexão com credenciais salvas")
 	check(GameState.state.player.id == player_id, "mesma conta após reconexão")
+
+	# Evoluir rápido e fechar o jogo antes de o servidor confirmar (bug de 2026-11-28): os toques
+	# ficam gravados no aparelho e são reenviados ao reabrir.
+	await GameState.refresh(true)
+	var lvl := int(GameState.business("agua").level)
+	check(GameState.can_afford(GameState.business("agua").nextUpgradeCost), "saldo do anúncio paga uma melhoria")
+	GameState.upgrade("agua")  # toque: prevê, grava no aparelho e agenda o envio
+	check(int(GameState.business("agua").level) == lvl + 1 and FileAccess.file_exists(GameState.UNSAVED_PATH),
+			"toque de evoluir fica gravado no aparelho na hora")
+	# "Fecha o jogo": o envio agendado nunca sai.
+	GameState._pending_upgrades = {}
+	GameState._queued -= GameState._pending_taps
+	GameState._pending_taps = 0
+	GameState._unsaved = {}
+	await GameState.refresh(true)
+	check(int(GameState.business("agua").level) == lvl, "servidor ainda no nível antigo (o envio não saiu)")
+	Api._token = ""
+	check(await GameState.boot(), "reabre o jogo")
+	check(int(GameState.business("agua").level) == lvl + 1 and not FileAccess.file_exists(GameState.UNSAVED_PATH),
+			"reabrir reenvia a evolução pendente: o nível não volta")
+	# Vários toques seguidos viram um pedido só e chegam inteiros ao servidor.
+	var before_many := int(GameState.business("agua").level)
+	var taps := 0
+	while taps < 3 and GameState.can_afford(GameState.business("agua").nextUpgradeCost):
+		GameState.upgrade("agua")
+		taps += 1
+	GameState.flush_now()
+	await GameState.settled()
+	await GameState.refresh(true)
+	check(int(GameState.business("agua").level) == before_many + taps and not FileAccess.file_exists(GameState.UNSAVED_PATH),
+			"toques seguidos chegam ao servidor e a lista gravada esvazia")
 
 	var main: Node = load("res://scenes/main.tscn").instantiate()
 	add_child(main)

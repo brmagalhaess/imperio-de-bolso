@@ -162,6 +162,8 @@ func boot() -> bool:
 		connection_failed.emit(message_for(res.error_code))
 		return false
 	_apply_state(res.data)
+	_load_unsaved()
+	await _replay_unsaved()  # evoluções que não chegaram ao servidor na última vez
 	_presence_timer.start()
 	await enter_district(current_district, true)
 	refresh_missions()
@@ -655,6 +657,8 @@ func sell_empire() -> bool:
 	_apply_state(res.data.state)
 	Audio.play("reward")
 	prestige_changed.emit()
+	_unsaved = {}  # império novo: alvos antigos não valem mais
+	_save_unsaved()
 	empire_sold.emit(int(res.data.gained))
 	refresh_missions()
 	refresh_achievements()
@@ -718,7 +722,14 @@ func purchase(slug: String) -> bool:
 ## servidor num comando só ("suba N níveis"). Antes: um pedido por toque numa fila longa — quem
 ## trocava de mapa ou saía do jogo antes de ela acabar perdia as últimas evoluções.
 const UPGRADE_BATCH_SECONDS := 0.35
-var _pending_upgrades := {}  # slug → níveis tocados ainda não enviados
+var _pending_upgrades := {}  # slug → nível-alvo tocado ainda não enviado
+var _pending_taps := 0  # toques de evolução ainda não enviados (contam em _queued)
+## Evoluções à prova de fechar o jogo (2026-11-28): cada toque grava no aparelho o nível-alvo do
+## negócio; o alvo só sai da lista quando o servidor confirma. Ao abrir o jogo (ou voltar a
+## conexão) o que sobrou é reenviado — pedir "nível N" de novo nunca cobra duas vezes.
+const UNSAVED_PATH := "user://pending_upgrades.json"
+var _unsaved := {}  # slug → nível-alvo ainda não confirmado pelo servidor
+var _next_batch := {}  # alvos do pedido que está esperando a vez na fila (um só)
 var _pending_store := {}  # item da Loja (diamantes) → compras tocadas ainda não enviadas
 var _upgrade_flush_scheduled := false
 
@@ -733,7 +744,11 @@ func upgrade(slug: String) -> bool:
 	_predict_districts()
 	_local_rev += 1
 	state_changed.emit()
-	_pending_upgrades[slug] = int(_pending_upgrades.get(slug, 0)) + 1
+	var target := int(business(slug).level)
+	_pending_upgrades[slug] = target
+	_unsaved[slug] = target
+	_save_unsaved()
+	_pending_taps += 1
 	_queued += 1  # conta como pendente: estados em segundo plano não sobrescrevem a previsão
 	_schedule_flush()
 	return true
@@ -760,15 +775,76 @@ func flush_now() -> void:
 			_confirm(Api.store_buy.bind(item_id, current_district, n))
 	if _pending_upgrades.is_empty():
 		return
-	var batch := _pending_upgrades
+	# Um pedido só com todos os alvos; se já há um esperando a vez, os toques novos entram nele.
+	var waiting := not _next_batch.is_empty()
+	for slug in _pending_upgrades:
+		_next_batch[slug] = _pending_upgrades[slug]
 	_pending_upgrades = {}
-	for slug in batch:
-		var left: int = batch[slug]
-		_queued -= left
-		while left > 0:
-			var n: int = min(left, 100)
-			left -= n
-			_confirm(Api.upgrade.bind(slug, n))  # sem await: entra na fila na ordem
+	_queued -= _pending_taps
+	_pending_taps = 0
+	if not waiting:
+		_confirm(_send_batch)  # sem await: entra na fila na ordem
+
+
+func _send_batch() -> Dictionary:
+	var sent := _next_batch
+	_next_batch = {}
+	var items := []
+	for slug in sent:
+		items.append({"businessSlug": slug, "level": int(sent[slug])})
+	var res: Dictionary = await Api.upgrade_to(items)
+	# Confirmado (ou recusado de vez): sai da lista gravada. Sem conexão: fica para reenviar.
+	if res.ok or not res.get("network_error", false):
+		for slug in sent:
+			if int(_unsaved.get(slug, 0)) <= int(sent[slug]):
+				_unsaved.erase(slug)
+		_save_unsaved()
+	return res
+
+
+func _save_unsaved() -> void:
+	if _unsaved.is_empty():
+		if FileAccess.file_exists(UNSAVED_PATH):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(UNSAVED_PATH))
+		return
+	var f := FileAccess.open(UNSAVED_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify({"player": str(state.get("player", {}).get("id", "")), "targets": _unsaved}))
+
+
+## Lê do aparelho as evoluções que não chegaram ao servidor na última vez (só as deste jogador).
+func _load_unsaved() -> void:
+	_unsaved = {}
+	if not FileAccess.file_exists(UNSAVED_PATH):
+		return
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(UNSAVED_PATH))
+	if data is Dictionary and str(data.get("player", "")) == str(state.get("player", {}).get("id", "")):
+		for slug in data.get("targets", {}):
+			_unsaved[str(slug)] = int(data.targets[slug])
+	else:
+		_save_unsaved()  # de outra conta ou ilegível: apaga
+
+
+## Reenvia as evoluções pendentes (abrir o jogo, voltar a conexão). O servidor sobe o que ainda
+## falta e couber no saldo; o estado dele passa a valer.
+func _replay_unsaved() -> void:
+	var items := []
+	for slug in _unsaved:
+		var b := business(slug)
+		if not b.is_empty() and b.get("owned", false) and int(b.level) < int(_unsaved[slug]):
+			items.append({"businessSlug": slug, "level": int(_unsaved[slug])})
+	if items.is_empty():
+		_unsaved = {}
+		_save_unsaved()
+		return
+	var res: Dictionary = await Api.upgrade_to(items)
+	if res.ok:
+		_unsaved = {}
+		_save_unsaved()
+		_apply_state(res.data.state)
+	elif not res.get("network_error", false):
+		_unsaved = {}
+		_save_unsaved()
 
 
 func collect(slug: String) -> bool:
@@ -1309,6 +1385,8 @@ func _set_online(value: bool) -> void:
 
 func _try_reconnect() -> void:
 	await refresh()
+	if online and _queued == 0 and not _unsaved.is_empty():
+		await _replay_unsaved()
 	if online:
 		await enter_district(current_district, true)
 

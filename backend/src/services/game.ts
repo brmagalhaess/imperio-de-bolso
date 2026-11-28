@@ -439,6 +439,71 @@ export function purchaseBusiness(slug: string, now: Date) {
   };
 }
 
+/**
+ * Sobe um negócio até `times` níveis enquanto houver saldo, numa transação já aberta: paga antes
+ * o que ele produziu sozinho (no nível antigo), cobra nível a nível, soma estrelas e o diamante
+ * de cada evolução. `strict`: o 1º nível precisa caber (senão INSUFFICIENT_FUNDS); sem ele, para
+ * no primeiro que não couber, sem erro.
+ */
+async function raiseLevel(
+  tx: Tx,
+  wallet: LockedWallet,
+  def: BusinessDefinition,
+  fromLevel: number,
+  times: number,
+  key: string,
+  now: Date,
+  strict: boolean,
+): Promise<{ wallet: LockedWallet; level: number; done: number; gemsEarned: bigint }> {
+  const where = { playerId_businessId: { playerId: wallet.playerId, businessId: def.id } };
+  let current = wallet;
+  if (isAutomatic(await tx.playerBusiness.findUniqueOrThrow({ where }))) {
+    current = (await settleAutomatic(tx, current, now, `${key}:settle`, { businessId: def.id }))
+      .wallet;
+  }
+  let level = fromLevel;
+  let done = 0;
+  for (let i = 0; i < times; i++) {
+    const cost = nextUpgradeCost(def, level);
+    if (cost === null) break;
+    if ((i > 0 || !strict) && current.coins < cost) break;
+    current = await applyCoins(
+      tx,
+      current,
+      -cost,
+      `business_upgrade:${def.slug}:${level + 1}`,
+      i === 0 ? key : `${key}:${i}`,
+      now,
+    );
+    level += 1;
+    done += 1;
+  }
+  if (done === 0) return { wallet: current, level, done, gemsEarned: 0n };
+  await tx.playerBusiness.update({ where, data: { level } });
+  const evolved = evolutionOf(level) - evolutionOf(fromLevel);
+  await addEvoStars(tx, wallet.playerId, evolved, now);
+  // 1 diamante por evolução (cada uma paga uma vez: o nível nunca volta, só com a venda do império).
+  const gemsEarned = BigInt(evolved) * EVOLUTION_GEMS;
+  if (gemsEarned > 0n) {
+    current = await applyGems(
+      tx,
+      current,
+      gemsEarned,
+      `evolution:${def.slug}:${level}`,
+      `${key}:evo`,
+      now,
+    );
+  }
+  await trackMission(tx, wallet.playerId, "evolve_count", BigInt(evolved), now);
+  await trackMission(tx, wallet.playerId, "upgrade_count", BigInt(done), now);
+  await track(tx, wallet.playerId, "business_upgraded", {
+    business: def.slug,
+    level,
+    levels: done,
+  });
+  return { wallet: current, level, done, gemsEarned };
+}
+
 export function upgradeBusiness(slug: string, now: Date, times = 1) {
   return async ({ tx, wallet, idempotencyKey }: CommandContext): Promise<CommandResult> => {
     const def = await findDefinition(tx, slug);
@@ -446,67 +511,65 @@ export function upgradeBusiness(slug: string, now: Date, times = 1) {
       where: { playerId_businessId: { playerId: wallet.playerId, businessId: def.id } },
     });
     if (!pb) throw Errors.businessNotOwned(slug);
-
     if (nextUpgradeCost(def, pb.level) === null) throw Errors.maxLevel(slug);
 
-    // Produzindo sozinho: o que já foi produzido é pago no nível antigo antes de subir.
-    let current = await settleLive(tx, wallet, now, `${idempotencyKey}:live`);
-    const stillPending = await tx.playerBusiness.findUniqueOrThrow({
-      where: { playerId_businessId: { playerId: wallet.playerId, businessId: def.id } },
-    });
-    if (isAutomatic(stillPending)) {
-      current = (
-        await settleAutomatic(tx, current, now, `${idempotencyKey}:settle`, { businessId: def.id })
-      ).wallet;
-    }
-    // Sobe nível a nível enquanto houver saldo (o 1º precisa caber; os seguintes param no
-    // primeiro que não couber, sem erro — o jogador vê exatamente quantos entraram).
-    let level = pb.level;
-    let done = 0;
-    for (let i = 0; i < times; i++) {
-      const cost = nextUpgradeCost(def, level);
-      if (cost === null) break;
-      if (i > 0 && current.coins < cost) break;
-      current = await applyCoins(
-        tx,
-        current,
-        -cost,
-        `business_upgrade:${slug}:${level + 1}`,
-        i === 0 ? idempotencyKey : `${idempotencyKey}:${i}`,
-        now,
-      );
-      level += 1;
-      done += 1;
-    }
-    await tx.playerBusiness.update({
-      where: { playerId_businessId: { playerId: wallet.playerId, businessId: def.id } },
-      data: { level },
-    });
-    const evolved = evolutionOf(level) - evolutionOf(pb.level);
-    await addEvoStars(tx, wallet.playerId, evolved, now);
-    // 1 diamante por evolução (cada uma paga uma vez: o nível nunca volta, só com a venda do império).
-    const gemsEarned = BigInt(evolved) * EVOLUTION_GEMS;
-    if (gemsEarned > 0n) {
-      current = await applyGems(
-        tx,
-        current,
-        gemsEarned,
-        `evolution:${slug}:${level}`,
-        `${idempotencyKey}:evo`,
-        now,
-      );
-    }
-    await trackMission(tx, wallet.playerId, "evolve_count", BigInt(evolved), now);
-    await trackMission(tx, wallet.playerId, "upgrade_count", BigInt(done), now);
-    await track(tx, wallet.playerId, "business_upgraded", { business: slug, level, levels: done });
-
+    const current = await settleLive(tx, wallet, now, `${idempotencyKey}:live`);
+    const r = await raiseLevel(tx, current, def, pb.level, times, idempotencyKey, now, true);
     return {
       statusCode: 200,
       body: {
         upgraded: slug,
-        level,
-        levels: done,
-        gemsEarned: Number(gemsEarned),
+        level: r.level,
+        levels: r.done,
+        gemsEarned: Number(r.gemsEarned),
+        state: await getPlayerState(tx, wallet.playerId, now),
+      },
+    };
+  };
+}
+
+/**
+ * Evoluções em lote com nível-alvo (jogo 1.2.1+): "deixe cada negócio pelo menos no nível N".
+ * Um pedido só para todos os toques rápidos, e repetir é seguro — o que já está no alvo é
+ * ignorado. O jogo grava os alvos no aparelho e reenvia ao reabrir, então fechar o jogo logo
+ * depois de evoluir não perde nada. Sem erro por saldo: sobe o que couber.
+ */
+export function upgradeBusinessesTo(items: { slug: string; level: number }[], now: Date) {
+  return async ({ tx, wallet, idempotencyKey }: CommandContext): Promise<CommandResult> => {
+    let current = await settleLive(tx, wallet, now, `${idempotencyKey}:live`);
+    const applied: { slug: string; level: number; levels: number }[] = [];
+    let gems = 0n;
+    for (const item of items) {
+      const def = await tx.businessDefinition.findUnique({ where: { slug: item.slug } });
+      if (!def) continue;
+      const pb = await tx.playerBusiness.findUnique({
+        where: { playerId_businessId: { playerId: wallet.playerId, businessId: def.id } },
+      });
+      if (!pb) continue;
+      const times = Math.min(item.level, def.maxLevel) - pb.level;
+      if (times <= 0) {
+        applied.push({ slug: item.slug, level: pb.level, levels: 0 });
+        continue;
+      }
+      const r = await raiseLevel(
+        tx,
+        current,
+        def,
+        pb.level,
+        times,
+        `${idempotencyKey}:${def.id}`,
+        now,
+        false,
+      );
+      current = r.wallet;
+      gems += r.gemsEarned;
+      applied.push({ slug: item.slug, level: r.level, levels: r.done });
+    }
+    return {
+      statusCode: 200,
+      body: {
+        applied,
+        gemsEarned: Number(gems),
         state: await getPlayerState(tx, wallet.playerId, now),
       },
     };
