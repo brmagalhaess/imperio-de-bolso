@@ -2,6 +2,29 @@
 
 Também cumpre o papel de `docs/STATUS.md` citado no adendo do prompt mestre.
 
+## 2026-11-28 — 1.2.1: 5 mapas novos, diamante por evolução e evoluções à prova de fechar o jogo
+
+- **Apple rejeitou a 1.2.0 (2.1 App Completeness):** o AdMob tinha a "Explicação sobre o IDFA"
+  ligada para o app e o binário não tinha `NSUserTrackingUsageDescription` (o pedido de
+  rastreamento fecha o app). Decisão do titular: não pedir rastreamento — o app saiu da mensagem
+  do IDFA no AdMob (anúncios não personalizados no iOS) e a frase não vai no Info.plist.
+- **Evoluções que voltavam:** (1) `roundi()` estourava acima de ~9,2×10^18 e a previsão de preço
+  deixava evoluir além do saldo nos mapas avançados; (2) toques ainda na fila se perdiam ao fechar
+  o jogo. Agora cada toque grava o nível-alvo no aparelho (`user://pending_upgrades.json`), o
+  envio é um pedido só (`POST /businesses/upgrade-to`, repetir é seguro) e o que sobrar é
+  reenviado ao reabrir ou ao voltar a conexão.
+- **1 diamante por evolução** de negócio (servidor paga; `gemsEarned` na resposta).
+- **Mapas 21–25:** Egito Antigo, Velho Oeste, Reino Medieval, Cidade dos Robôs e Reino das Nuvens
+  (60 negócios, arte v10 ~US$ 7 de teto US$ 15; total 25 mapas e 294 negócios).
+- Site com 25 mapas e capturas novas; painel com diamantes por evolução.
+- Regra de mapa mantida a pedido do titular: quem já tinha mapas abertos segue com eles, mas só
+  abre o próximo com o mais avançado todo no nível 100.
+- Testes: Vitest 188/188; Godot 168 unitários e 214 com a API local (inclui evoluir, "fechar" e
+  reabrir); 1.1.0 e 1.2.0 testadas contra o servidor de 25 mapas.
+- **Publicação:** servidor no ar; iOS 1.2.1 (build 20) em "Aguardando revisão"; Android 1.2.1
+  (código 12) enviado para revisão. Depois de aprovadas: `MIN_APP_VERSION_*` = 1.2.1.
+- Disco interno do Mac enche a cada envio (sobras `XcodeDistPipeline` em `$TMPDIR`): apagar antes.
+
 ## 2026-11-25 — 1.2.0: evolução por mapa, ajudantes com nível, temporada, desafios e mapa 2D (ADR 0035)
 
 - Servidor: mapa novo só com o atual todo no nível 100; evolução ×3 no lucro; ajudantes nível

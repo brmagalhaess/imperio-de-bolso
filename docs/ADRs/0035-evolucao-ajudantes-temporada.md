@@ -67,3 +67,11 @@ limitados a 10 por 24 h com prêmio menor, e ideias para viralizar.
   mais avançado ao máximo. O lucro de todos sobe com o ×3 das evoluções já feitas.
 - Dois tipos de estrela: de **evolução** (⭐ nos negócios, ranking Evolução/Temporada) e de
   **investidor** (venda do império, aba Investidor).
+
+## Adendo de 2026-11-28 (1.2.1)
+- 1 diamante por evolução de negócio.
+- Evolução por nível-alvo (`POST /businesses/upgrade-to`): idempotente por natureza; o jogo grava
+  os alvos no aparelho e reenvia ao reabrir. Substitui a fila de pedidos "suba N níveis".
+- Mapas 21–25 (Egito Antigo, Velho Oeste, Reino Medieval, Cidade dos Robôs, Reino das Nuvens).
+- iOS sem App Tracking Transparency (anúncios não personalizados), por decisão do titular.
+
