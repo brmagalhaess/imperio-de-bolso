@@ -2,7 +2,7 @@ import type { Db, Tx } from "../db/prisma.js";
 import type { BusinessDefinition, PlayerBusiness } from "../generated/prisma/client.js";
 import { Errors } from "../errors.js";
 import { DISTRICTS, previousDistrict, type District } from "../economy/districts.js";
-import { evolutionOf, nextEvolutionLevel } from "../economy/evolution.js";
+import { EVOLUTION_GEMS, evolutionOf, nextEvolutionLevel } from "../economy/evolution.js";
 import {
   HELPER_MAX_LEVEL,
   helperKind,
@@ -31,7 +31,7 @@ import { autoCollectActive, vipUntil } from "./entitlements.js";
 import { trackMission } from "./missions.js";
 import { weekBounds } from "../lib/time.js";
 import { addEvoStars, ensureProgress, type MapProgress } from "./progress.js";
-import { applyCoins, type LockedWallet } from "./wallet.js";
+import { applyCoins, applyGems, type LockedWallet } from "./wallet.js";
 
 // Ciclo manual: ao terminar, o negócio fica parado com 1 ciclo pronto até o jogador
 // coletar; a coleta credita e já inicia o próximo ciclo.
@@ -484,6 +484,18 @@ export function upgradeBusiness(slug: string, now: Date, times = 1) {
     });
     const evolved = evolutionOf(level) - evolutionOf(pb.level);
     await addEvoStars(tx, wallet.playerId, evolved, now);
+    // 1 diamante por evolução (cada uma paga uma vez: o nível nunca volta, só com a venda do império).
+    const gemsEarned = BigInt(evolved) * EVOLUTION_GEMS;
+    if (gemsEarned > 0n) {
+      current = await applyGems(
+        tx,
+        current,
+        gemsEarned,
+        `evolution:${slug}:${level}`,
+        `${idempotencyKey}:evo`,
+        now,
+      );
+    }
     await trackMission(tx, wallet.playerId, "evolve_count", BigInt(evolved), now);
     await trackMission(tx, wallet.playerId, "upgrade_count", BigInt(done), now);
     await track(tx, wallet.playerId, "business_upgraded", { business: slug, level, levels: done });
@@ -494,6 +506,7 @@ export function upgradeBusiness(slug: string, now: Date, times = 1) {
         upgraded: slug,
         level,
         levels: done,
+        gemsEarned: Number(gemsEarned),
         state: await getPlayerState(tx, wallet.playerId, now),
       },
     };

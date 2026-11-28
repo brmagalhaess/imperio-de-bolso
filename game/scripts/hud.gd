@@ -128,7 +128,7 @@ func _ready() -> void:
 	# ADR 0035: comemora a evolução e avisa quando o próximo mapa abre.
 	GameState.evolved.connect(func(evolved_slug: String, evolution: int):
 		Audio.play("reward")
-		show_toast(tr("%s evoluiu! %d⭐ · lucro ×3") % [tr(str(GameState.business(evolved_slug).get("name", ""))), evolution]))
+		show_toast(tr("%s evoluiu! %d⭐ · lucro ×3 · +1 diamante") % [tr(str(GameState.business(evolved_slug).get("name", ""))), evolution]))
 	GameState.map_unlocked.connect(func(district: String):
 		show_toast(tr("%s foi liberado! Abra o Mapa.") % Layout.title(district)))
 	GameState.state_changed.connect(func(): _modal.refresh_store_cards())

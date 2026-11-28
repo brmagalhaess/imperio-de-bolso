@@ -54,6 +54,11 @@ describe("evolução (ADR 0035)", () => {
     s = up.json().state;
     expect(biz(s, "agua")).toMatchObject({ level: 31, evolution: 3, nextEvolutionLevel: 50 });
     expect(s.player.evoStars).toBe(3);
+    // 1 diamante por evolução (níveis 10 e 25).
+    expect(up.json().gemsEarned).toBe(2);
+    expect(s.wallet.gems).toBe("2");
+    const again = await post(ctx.app, g, "/businesses/upgrade", { businessSlug: "agua" });
+    expect(again.json().gemsEarned).toBe(0);
     expect(s.districts[0]).toMatchObject({ stars: 3, maxStars: 30, owned: 1, maxed: 0 });
     const season = (await get(ctx.app, g, "/leaderboard/season")).json();
     expect(season.me).toMatchObject({ rank: 1, score: "3", isMe: true });
@@ -151,7 +156,7 @@ describe("temporada e desafios (ADR 0035)", () => {
       kind: "temporada",
     });
     expect(claim.statusCode).toBe(200);
-    expect(claim.json().state.wallet.gems).toBe("1000");
+    expect(claim.json().state.wallet.gems).toBe("1002"); // + 2 das evoluções
   });
 
   it("desafios da semana: 3 por semana, somam progresso e pagam diamantes", async () => {

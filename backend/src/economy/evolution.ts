@@ -8,6 +8,9 @@ export const MAX_EVOLUTION = EVOLUTION_LEVELS.length;
 /** Lucro × 3 a cada evolução (2ª = 3×, 3ª = 9×, 4ª = 27×, 5ª = 81×). */
 export const EVOLUTION_PROFIT_FACTOR = 3n;
 
+/** Diamantes que o jogador ganha a cada evolução de negócio (pedido do titular em 2026-11-28). */
+export const EVOLUTION_GEMS = 1n;
+
 /** Evolução (1–5) de um negócio no nível dado; 0 para nível inválido/não comprado. */
 export function evolutionOf(level: number): number {
   return EVOLUTION_LEVELS.filter((l) => level >= l).length;

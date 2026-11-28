@@ -887,6 +887,7 @@ func _predict_upgrade(slug: String) -> bool:
 				break
 		b["nextEvolutionLevel"] = next_at
 		state.player["evoStars"] = evo_stars() + 1
+		_add_gems(1)  # 1 diamante por evolução (o servidor confirma)
 		evolved.emit(slug, int(b.evolution))
 	var max_level := int(b.get("maxLevel", 100))
 	b["nextUpgradeCost"] = null if level >= max_level else str(roundi(str(b.cost).to_float() * pow(1.15, level)))
