@@ -21,8 +21,8 @@ import {
   PlayerSupport,
   StoresSection,
   RevenueView,
-  TrendsSection,
 } from "./insights";
+import { Dashboard } from "./dashboard";
 
 // Painel administrativo (docs/README.md §3; ADR 0021/0030): visão geral com tendências, receita,
 // economia, ranking, moderação, jogadores (com ações de suporte) e eventos.
@@ -307,7 +307,6 @@ function OverviewView(props: ViewProps) {
   }, [auto, reload]);
   if (!data) return <p className="muted">Carregando…</p>;
   const events = Object.entries(data.eventsLast24h).sort((a, b) => b[1] - a[1]);
-  const funnelMax = Math.max(1, ...data.mapFunnel.map((m) => m.players));
   const linked = Object.entries(data.linkedAccounts)
     .map(([p, n]) => `${p} ${n}`)
     .join(" · ");
@@ -331,9 +330,9 @@ function OverviewView(props: ViewProps) {
         </label>
         <button onClick={() => void reload()}>Atualizar</button>
       </div>
+      <Dashboard {...props} data={data} mapName={districtName} />
       <StoresSection {...props} />
       <PlatformsSection {...props} />
-      <TrendsSection {...props} />
       <h2>Jogadores</h2>
       <Cards
         items={[
@@ -390,23 +389,6 @@ function OverviewView(props: ViewProps) {
           ["Denúncias abertas", fmt(data.openReports), "aba Moderação"],
         ]}
       />
-      <h2>Funil por mapa (jogadores com algum negócio)</h2>
-      <table>
-        <tbody>
-          {data.mapFunnel.map((m) => (
-            <tr key={m.district}>
-              <td>{districtName(m.district)}</td>
-              <td className="wide">
-                <Bar value={m.players} max={funnelMax} />
-              </td>
-              <td className="num">{fmt(m.players)}</td>
-              <td className="num muted">
-                {pct(data.players ? m.players / data.players : 0)}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
       <h2>Eventos nas últimas 24 h</h2>
       {events.length === 0 ? (
         <p className="muted">Nenhum evento.</p>

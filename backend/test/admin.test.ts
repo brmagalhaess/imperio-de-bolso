@@ -67,6 +67,10 @@ describe("painel admin", () => {
     expect(p.helperLevels).toEqual([{ level: 2, helpers: 1 }]);
     expect(p.ads).toMatchObject({ last24h: 0, atLimit: 0 });
     expect(p.invites).toEqual({ redeemed: 0, rewarded: 0 });
+    const live = (await admin("GET", "/live")).json();
+    expect(live.top[0]).toMatchObject({ playerId: g.playerId, stars: 2, businesses: 1 });
+    expect(live.events.some((e: { name: string }) => e.name === "business_purchased")).toBe(true);
+    expect(live).toMatchObject({ online: 0 });
   });
 
   it("ranking mostra o top da semana e as 5 ligas", async () => {

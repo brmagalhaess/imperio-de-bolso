@@ -330,6 +330,79 @@ export async function adminRoutes(app: FastifyInstance, deps: AdminDeps): Promis
     };
   });
 
+  // --- Ao vivo: quem está online, atividade recente e jogadores mais avançados (painel v4) ---
+  app.get("/live", async () => {
+    const at = now();
+    const ago = (ms: number) => new Date(at.getTime() - ms);
+    const [online, last5m, lastHour, events, top, byMap] = await Promise.all([
+      db.player.count({ where: { ...REAL_PLAYER, lastSeenAt: { gt: ago(2 * 60_000) } } }),
+      db.player.count({ where: { ...REAL_PLAYER, lastSeenAt: { gt: ago(5 * 60_000) } } }),
+      db.player.count({ where: { ...REAL_PLAYER, lastSeenAt: { gt: ago(60 * 60_000) } } }),
+      db.analyticsEvent.findMany({
+        where: {
+          player: REAL_PLAYER,
+          name: { notIn: ["screen_view", "tutorial_step", "production_collected"] },
+        },
+        orderBy: { id: "desc" },
+        take: 30,
+        include: { player: { select: { displayName: true, platform: true } } },
+      }),
+      db.player.findMany({
+        where: { ...REAL_PLAYER, evoStars: { gt: 0 } },
+        orderBy: [{ evoStars: "desc" }],
+        take: 8,
+        select: {
+          id: true,
+          displayName: true,
+          platform: true,
+          appVersion: true,
+          evoStars: true,
+          unlockedMaps: true,
+          prestigeStars: true,
+          currentDistrict: true,
+          lastSeenAt: true,
+          _count: { select: { businesses: true } },
+        },
+      }),
+      // Onde os jogadores online (5 min) estão agora.
+      db.player.groupBy({
+        by: ["currentDistrict"],
+        where: { ...REAL_PLAYER, lastSeenAt: { gt: ago(5 * 60_000) } },
+        _count: { _all: true },
+      }),
+    ]);
+    return {
+      online,
+      last5m,
+      lastHour,
+      onlineByMap: byMap
+        .map((m) => ({ district: m.currentDistrict, players: m._count._all }))
+        .sort((a, b) => b.players - a.players),
+      events: events.map((e) => ({
+        id: e.id.toString(),
+        playerId: e.playerId,
+        displayName: e.player?.displayName ?? "—",
+        platform: e.player?.platform ?? null,
+        name: e.name,
+        props: e.props,
+        at: e.createdAt.toISOString(),
+      })),
+      top: top.map((p) => ({
+        playerId: p.id,
+        displayName: p.displayName,
+        platform: p.platform,
+        appVersion: p.appVersion,
+        stars: p.evoStars ?? 0,
+        maps: p.unlockedMaps,
+        investorStars: p.prestigeStars,
+        businesses: p._count.businesses,
+        district: p.currentDistrict,
+        lastSeenAt: p.lastSeenAt?.toISOString() ?? null,
+      })),
+      serverTime: at.toISOString(),
+    };
+  });
+
   // --- Progresso (ADR 0035): temporada, estrelas, mapas abertos, ajudantes, convites, anúncios ---
   app.get("/progress", async () => {
     const at = now();
