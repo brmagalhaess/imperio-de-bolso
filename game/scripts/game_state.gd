@@ -839,6 +839,20 @@ func _confirm(call: Callable) -> void:
 	command_done.emit()
 
 
+## Número inteiro (texto) a partir de um float, sem limite de tamanho. roundi() estoura em
+## ~9,2×10^18 (os mapas avançados passam disso): a previsão achava o preço pequeno, deixava evoluir
+## além do saldo e as construções "voltavam" quando o servidor respondia (bug de 2026-11-28).
+static func _num(x: float) -> String:
+	return "%.0f" % x
+
+
+## Preço previsto: o float perde as últimas casas; arredondar um pouco para cima garante que a
+## previsão nunca deixa evoluir um nível que o servidor (conta exata) recusaria.
+static func _cost(x: float) -> String:
+	# Até 10^15 o float é exato o bastante: mesmo arredondamento do servidor.
+	return _num(round(x)) if x < 1e15 else _num(ceil(x * 1.000001))
+
+
 func _spend(amount: Variant) -> bool:
 	if amount == null or not can_afford(amount):
 		return false
@@ -856,7 +870,7 @@ func _predict_purchase(slug: String) -> bool:
 	b["level"] = 1
 	b["cycleStartedAt"] = "previsto"
 	b["secondsRemaining"] = float(b.cycleSeconds) + (Time.get_ticks_msec() - _received_at_ms) / 1000.0
-	b["nextUpgradeCost"] = str(roundi(str(b.cost).to_float() * 1.15))
+	b["nextUpgradeCost"] = _cost(str(b.cost).to_float() * 1.15)
 	if b.has("evolution"):
 		b["evolution"] = 1
 		b["nextEvolutionLevel"] = 10
@@ -875,7 +889,7 @@ func _predict_upgrade(slug: String) -> bool:
 	if SPEED_MILESTONES.has(level):
 		_set_speed(b, int(b.get("speedPercent", 100)) + 50)
 	# Mesmas fórmulas do servidor (docs/README.md §6); a resposta oficial corrige qualquer diferença.
-	b["profitPerCycle"] = str(roundi(str(b.profitPerCycle).to_float() * 1.1))
+	b["profitPerCycle"] = _num(str(b.profitPerCycle).to_float() * 1.1)
 	# Evolução (ADR 0035): lucro ×3 e +1 estrela nos níveis 10, 25, 50 e 100.
 	if EVOLUTION_LEVELS.has(level) and b.has("evolution"):
 		b["profitPerCycle"] = Big.mul_int(b.profitPerCycle, 3)
@@ -890,7 +904,7 @@ func _predict_upgrade(slug: String) -> bool:
 		_add_gems(1)  # 1 diamante por evolução (o servidor confirma)
 		evolved.emit(slug, int(b.evolution))
 	var max_level := int(b.get("maxLevel", 100))
-	b["nextUpgradeCost"] = null if level >= max_level else str(roundi(str(b.cost).to_float() * pow(1.15, level)))
+	b["nextUpgradeCost"] = null if level >= max_level else _cost(str(b.cost).to_float() * pow(1.15, level))
 	return true
 
 
@@ -923,14 +937,14 @@ func _predict_helper_upgrade(slug: String) -> bool:
 		"receita":
 			# +20 pontos sobre a base: lucro × (100 + 20n) / (100 + 20(n−1)).
 			var before := 100 + 20 * (level - 2)
-			b["profitPerCycle"] = str(roundi(str(b.profitPerCycle).to_float() * (before + 20) / before))
+			b["profitPerCycle"] = _num(str(b.profitPerCycle).to_float() * (before + 20) / before)
 			h["profitPercent"] = 20 * (level - 1)
 		"tempo":
 			_set_speed(b, int(b.get("speedPercent", 100)) + 30)
 			h["speedPoints"] = 30 * (level - 1)
 		"noturno":
 			var before_n := 100 + 8 * (level - 2)
-			b["profitPerCycle"] = str(roundi(str(b.profitPerCycle).to_float() * (before_n + 8) / before_n))
+			b["profitPerCycle"] = _num(str(b.profitPerCycle).to_float() * (before_n + 8) / before_n)
 			h["profitPercent"] = 8 * (level - 1)
 			h["offlineHours"] = 4 + (level - 1)
 	return true

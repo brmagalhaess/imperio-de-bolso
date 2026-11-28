@@ -39,6 +39,11 @@ func check(cond: bool, label: String) -> void:
 
 func _unit_tests() -> void:
 	print("Unitários")
+	# Previsão de preço em mapas avançados: sem estouro de int64 e nunca abaixo do valor exato.
+	var GS: GDScript = load("res://scripts/game_state.gd")
+	check(GS._num(1.725e22).length() == 23 and not GS._num(1.725e22).begins_with("-"), "previsão: número enorme sem estouro")
+	check(preload("res://scripts/big.gd").cmp(GS._cost(1.5e22 * 1.15), "17250000000000000000000") >= 0, "previsão: preço enorme nunca abaixo do exato")
+	check(GS._cost(287.5) == "288", "previsão: preço pequeno igual ao servidor")
 	check(Fmt.coins("0") == "0", "coins 0")
 	check(Fmt.coins("100") == "100", "coins 100")
 	check(Fmt.coins("1000") == "1.000", "coins 1.000")
