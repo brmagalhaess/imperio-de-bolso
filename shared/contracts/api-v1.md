@@ -332,4 +332,9 @@ em `POST /store/buy` → `200 { bought, turboUntil, state }` (soma tempo se já 
   hostGems, stars, maxRewarded }`. `POST /invites/redeem { code }` → `200 { gems, state }`
   (`400 INVITE_INVALID`, `404 INVITE_NOT_FOUND`, `409 INVITE_ALREADY_USED`, `409 INVITE_SELF`).
   `POST /invites/claim` → `200 { gems, friends, state }` (`409 INVITE_NOTHING_TO_CLAIM`).
-
+- `POST /businesses/upgrade-to` — `Idempotency-Key`. `{ items: [{ businessSlug, level }] }` (1–80)
+  → `200 { applied: [{ slug, level, levels }], gemsEarned, state }`. Leva cada negócio comprado
+  pelo menos ao nível pedido, enquanto houver saldo (sem erro por saldo; negócio não comprado é
+  ignorado). Repetir é seguro: o jogo grava os alvos no aparelho e reenvia ao reabrir.
+- `POST /businesses/upgrade` devolve também `gemsEarned` (1 diamante por evolução).
+- Mapas 21–25: `egito`, `oeste`, `medieval`, `robos`, `nuvens` (294 negócios no total).
