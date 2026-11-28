@@ -24,7 +24,7 @@ OUT = ROOT / "game/assets/optimized"
 PAD_WORLD = 290.0
 ORDER = ["praia", "cidade", "porto", "centro", "industrial", "serra", "ilha", "espaco", "piratas",
          "atlantida", "dinos", "pinguins", "doces", "brinquedos", "lua", "marte", "gatos", "saturno",
-         "gelatina", "galaxia"]
+         "gelatina", "galaxia", "egito", "oeste", "medieval", "robos", "nuvens"]
 HERE = Path(__file__).parent
 CHOICES = json.loads((HERE / "escolhas.json").read_text()) if (HERE / "escolhas.json").exists() else {}
 CACHE_FILE = Path("/tmp/claude-501/v9_cache.json")
@@ -35,7 +35,8 @@ def variations(d: str) -> list[Path]:
     # Sem a versão "de longe" (créditos do Higgsfield acabaram em 2026-11-26): usa a da 1ª passada.
     # A 3ª passada (g9_<mapa>_longe3, mais afastada) vale sobre a 2ª.
     # g9_<mapa>_largo = 3ª passada com as bordas expandidas (outpaint), quando ela encostava nos lados.
-    return (sorted((SRC / f"g9_{d}_largo").glob("*.png")) or sorted((SRC / f"g9_{d}_longe3").glob("*.png")) or sorted((SRC / f"g9_{d}_longe").glob("*.png"))
+    # Mapas 21–25 (v10): a ilha já vem afastada.
+    return (sorted((SRC / f"g10_{d}_ilha").glob("*.png")) or sorted((SRC / f"g9_{d}_largo").glob("*.png")) or sorted((SRC / f"g9_{d}_longe3").glob("*.png")) or sorted((SRC / f"g9_{d}_longe").glob("*.png"))
             or sorted((SRC / f"g9_{d}_ilha").glob("*.png")))
 
 
@@ -43,7 +44,8 @@ def detect(path: Path) -> dict:
     key = f"{path.name}:{path.stat().st_mtime_ns}"
     if key in CACHE:
         return CACHE[key]
-    (w, h), found = lots(str(path), 0.002)
+    # Lotes cor de areia (Velho Oeste): aceita mais saturação.
+    (w, h), found = lots(str(path), 0.002, 70 if "oeste" in path.name else 40)
     ok = [p for p in found if 0.45 <= p["fill"] <= 0.68 and 0.006 < p["area"] / (w * h) < 0.03]
     CACHE[key] = {"w": w, "h": h, "lots": ok}
     CACHE_FILE.write_text(json.dumps(CACHE, default=float))

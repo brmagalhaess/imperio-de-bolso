@@ -1,0 +1,206 @@
+[
+ {
+  "id": "g10_helpers_01",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "slugs": [
+   "tamaras",
+   "papiro",
+   "camelos",
+   "perfumaria_nilo",
+   "especiarias",
+   "barco_nilo",
+   "joias_farao"
+  ],
+  "input": {
+   "prompt": "Using the exact character art style of this reference sheet (cute chibi cartoon people, big heads, glossy, saturated colors, same proportions and rendering), draw a NEW character sheet of 7 different cute chibi workers standing in a single row, evenly spaced with wide white space between them, full body, fully clothed, family-friendly, facing the viewer at a slight angle, each one clearly showing their job: (1) a cute worker of the market STALL selling sweet dates in a matching themed uniform holding an item related to it; (2) a cute worker of the PAPYRUS SHOP in a matching themed uniform holding an item related to it; (3) a cute worker of the CAMEL RENTAL stable in a matching themed uniform holding an item related to it; (4) a cute worker of the PERFUME SHOP in a matching themed uniform holding an item related to it; (5) a cute worker of the SPICE MARKET in a matching themed uniform holding an item related to it; (6) a cute worker of the NILE BOAT TOUR dock in a matching themed uniform holding an item related to it; (7) a cute worker of the PHARAOH JEWELRY shop in a matching themed uniform holding an item related to it. Plain solid pure white background, no ground, no shadow, no text, no letters, no numbers, no logos.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/2ccf1036-0545-4e25-979c-9d0ba47241a7.png"
+   ],
+   "quality": "medium",
+   "resolution": "2k",
+   "aspect_ratio": "16:9"
+  }
+ },
+ {
+  "id": "g10_helpers_02",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "slugs": [
+   "templo_gatos",
+   "museu_mumias",
+   "obelisco",
+   "esfinge",
+   "grande_piramide",
+   "ferraria_oeste",
+   "saloon"
+  ],
+  "input": {
+   "prompt": "Using the exact character art style of this reference sheet (cute chibi cartoon people, big heads, glossy, saturated colors, same proportions and rendering), draw a NEW character sheet of 7 different cute chibi workers standing in a single row, evenly spaced with wide white space between them, full body, fully clothed, family-friendly, facing the viewer at a slight angle, each one clearly showing their job: (1) a cute worker of the small CAT TEMPLE in a matching themed uniform holding an item related to it; (2) a cute worker of the MUMMY MUSEUM in a matching themed uniform holding an item related to it; (3) a cute worker of the tall GOLDEN OBELISK monument in a matching themed uniform holding an item related to it; (4) a cute worker of the GIANT SPHINX statue in a matching themed uniform holding an item related to it; (5) a cute worker of the GREAT PYRAMID in a matching themed uniform holding an item related to it; (6) a cute worker of the western BLACKSMITH shop in a matching themed uniform holding an item related to it; (7) a cute worker of the wooden western SALOON in a matching themed uniform holding an item related to it. Plain solid pure white background, no ground, no shadow, no text, no letters, no numbers, no logos.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/2ccf1036-0545-4e25-979c-9d0ba47241a7.png"
+   ],
+   "quality": "medium",
+   "resolution": "2k",
+   "aspect_ratio": "16:9"
+  }
+ },
+ {
+  "id": "g10_helpers_03",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "slugs": [
+   "armazem_oeste",
+   "diligencia",
+   "hotel_oeste",
+   "banco_oeste",
+   "rodeio",
+   "xerife",
+   "trem_vapor"
+  ],
+  "input": {
+   "prompt": "Using the exact character art style of this reference sheet (cute chibi cartoon people, big heads, glossy, saturated colors, same proportions and rendering), draw a NEW character sheet of 7 different cute chibi workers standing in a single row, evenly spaced with wide white space between them, full body, fully clothed, family-friendly, facing the viewer at a slight angle, each one clearly showing their job: (1) a cute worker of the western GENERAL STORE in a matching themed uniform holding an item related to it; (2) a cute worker of the STAGECOACH STATION in a matching themed uniform holding an item related to it; (3) a cute worker of the two-story wooden FRONTIER HOTEL in a matching themed uniform holding an item related to it; (4) a cute worker of the brick western BANK in a matching themed uniform holding an item related to it; (5) a cute worker of the RODEO ARENA in a matching themed uniform holding an item related to it; (6) a cute worker of the SHERIFF OFFICE in a matching themed uniform holding an item related to it; (7) a cute worker of the STEAM TRAIN STATION in a matching themed uniform holding an item related to it. Plain solid pure white background, no ground, no shadow, no text, no letters, no numbers, no logos.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/2ccf1036-0545-4e25-979c-9d0ba47241a7.png"
+   ],
+   "quality": "medium",
+   "resolution": "2k",
+   "aspect_ratio": "16:9"
+  }
+ },
+ {
+  "id": "g10_helpers_04",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "slugs": [
+   "mina_ouro",
+   "rancho",
+   "forte_oeste",
+   "forno_aldeia",
+   "taverna_dragao",
+   "ferreiro",
+   "moinho"
+  ],
+  "input": {
+   "prompt": "Using the exact character art style of this reference sheet (cute chibi cartoon people, big heads, glossy, saturated colors, same proportions and rendering), draw a NEW character sheet of 7 different cute chibi workers standing in a single row, evenly spaced with wide white space between them, full body, fully clothed, family-friendly, facing the viewer at a slight angle, each one clearly showing their job: (1) a cute worker of the GOLD MINE entrance in a rock hill in a matching themed uniform holding an item related to it; (2) a cute worker of the big CATTLE RANCH house in a matching themed uniform holding an item related to it; (3) a cute worker of the big wooden CAVALRY FORT in a matching themed uniform holding an item related to it; (4) a cute worker of the medieval VILLAGE BAKERY in a matching themed uniform holding an item related to it; (5) a cute worker of the medieval TAVERN in a matching themed uniform holding an item related to it; (6) a cute worker of the medieval BLACKSMITH in a matching themed uniform holding an item related to it; (7) a cute worker of the medieval WINDMILL in a matching themed uniform holding an item related to it. Plain solid pure white background, no ground, no shadow, no text, no letters, no numbers, no logos.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/2ccf1036-0545-4e25-979c-9d0ba47241a7.png"
+   ],
+   "quality": "medium",
+   "resolution": "2k",
+   "aspect_ratio": "16:9"
+  }
+ },
+ {
+  "id": "g10_helpers_05",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "slugs": [
+   "estabulo_real",
+   "feira_medieval",
+   "alquimista",
+   "arena_justas",
+   "torre_mago",
+   "catedral",
+   "ninho_dragao"
+  ],
+  "input": {
+   "prompt": "Using the exact character art style of this reference sheet (cute chibi cartoon people, big heads, glossy, saturated colors, same proportions and rendering), draw a NEW character sheet of 7 different cute chibi workers standing in a single row, evenly spaced with wide white space between them, full body, fully clothed, family-friendly, facing the viewer at a slight angle, each one clearly showing their job: (1) a cute worker of the ROYAL STABLE in a matching themed uniform holding an item related to it; (2) a cute worker of the MEDIEVAL FAIR in a matching themed uniform holding an item related to it; (3) a cute worker of the ALCHEMIST SHOP in a matching themed uniform holding an item related to it; (4) a cute worker of the JOUSTING ARENA in a matching themed uniform holding an item related to it; (5) a cute worker of the tall WIZARD TOWER in a matching themed uniform holding an item related to it; (6) a cute worker of the grand gothic CATHEDRAL in a matching themed uniform holding an item related to it; (7) a cute worker of the rocky DRAGON NEST in a matching themed uniform holding an item related to it. Plain solid pure white background, no ground, no shadow, no text, no letters, no numbers, no logos.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/2ccf1036-0545-4e25-979c-9d0ba47241a7.png"
+   ],
+   "quality": "medium",
+   "resolution": "2k",
+   "aspect_ratio": "16:9"
+  }
+ },
+ {
+  "id": "g10_helpers_06",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "slugs": [
+   "castelo_real",
+   "oficina_robos",
+   "posto_oleo",
+   "baterias",
+   "parafusos",
+   "lava_robos",
+   "escola_robos"
+  ],
+  "input": {
+   "prompt": "Using the exact character art style of this reference sheet (cute chibi cartoon people, big heads, glossy, saturated colors, same proportions and rendering), draw a NEW character sheet of 7 different cute chibi workers standing in a single row, evenly spaced with wide white space between them, full body, fully clothed, family-friendly, facing the viewer at a slight angle, each one clearly showing their job: (1) a cute worker of the majestic ROYAL CASTLE in a matching themed uniform holding an item related to it; (2) a cute worker of the ROBOT WORKSHOP in a matching themed uniform holding an item related to it; (3) a cute worker of the futuristic OIL STATION for robots in a matching themed uniform holding an item related to it; (4) a cute worker of the BATTERY SHOP shaped like a giant glowing battery in a matching themed uniform holding an item related to it; (5) a cute worker of the BOLT FACTORY in a matching themed uniform holding an item related to it; (6) a cute worker of the ROBOT WASH in a matching themed uniform holding an item related to it; (7) a cute worker of the ROBOT SCHOOL in a matching themed uniform holding an item related to it. Plain solid pure white background, no ground, no shadow, no text, no letters, no numbers, no logos.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/2ccf1036-0545-4e25-979c-9d0ba47241a7.png"
+   ],
+   "quality": "medium",
+   "resolution": "2k",
+   "aspect_ratio": "16:9"
+  }
+ },
+ {
+  "id": "g10_helpers_07",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "slugs": [
+   "arena_robos",
+   "fabrica_androides",
+   "data_center",
+   "laboratorio_ia",
+   "robo_gigante",
+   "cerebro_central",
+   "balao_ar"
+  ],
+  "input": {
+   "prompt": "Using the exact character art style of this reference sheet (cute chibi cartoon people, big heads, glossy, saturated colors, same proportions and rendering), draw a NEW character sheet of 7 different cute chibi workers standing in a single row, evenly spaced with wide white space between them, full body, fully clothed, family-friendly, facing the viewer at a slight angle, each one clearly showing their job: (1) a cute worker of the ROBOT BATTLE ARENA dome in a matching themed uniform holding an item related to it; (2) a cute worker of the ANDROID FACTORY in a matching themed uniform holding an item related to it; (3) a cute worker of the futuristic DATA CENTER in a matching themed uniform holding an item related to it; (4) a cute worker of the AI LAB in a matching themed uniform holding an item related to it; (5) a cute worker of the GIANT friendly ROBOT statue standing on a platform in a matching themed uniform holding an item related to it; (6) a cute worker of the huge CENTRAL BRAIN tower in a matching themed uniform holding an item related to it; (7) a cute worker of the HOT AIR BALLOON ride station in a matching themed uniform holding an item related to it. Plain solid pure white background, no ground, no shadow, no text, no letters, no numbers, no logos.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/2ccf1036-0545-4e25-979c-9d0ba47241a7.png"
+   ],
+   "quality": "medium",
+   "resolution": "2k",
+   "aspect_ratio": "16:9"
+  }
+ },
+ {
+  "id": "g10_helpers_08",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "slugs": [
+   "cafe_nuvem",
+   "fabrica_chuva",
+   "ponte_arcoiris",
+   "pegasos",
+   "farol_estrelas",
+   "spa_nuvem",
+   "fabrica_raios"
+  ],
+  "input": {
+   "prompt": "Using the exact character art style of this reference sheet (cute chibi cartoon people, big heads, glossy, saturated colors, same proportions and rendering), draw a NEW character sheet of 7 different cute chibi workers standing in a single row, evenly spaced with wide white space between them, full body, fully clothed, family-friendly, facing the viewer at a slight angle, each one clearly showing their job: (1) a cute worker of the CLOUD CAFE in a matching themed uniform holding an item related to it; (2) a cute worker of the RAIN FACTORY in a matching themed uniform holding an item related to it; (3) a cute worker of the RAINBOW BRIDGE gate in a matching themed uniform holding an item related to it; (4) a cute worker of the PEGASUS STABLE in a matching themed uniform holding an item related to it; (5) a cute worker of the STAR LIGHTHOUSE in a matching themed uniform holding an item related to it; (6) a cute worker of the relaxing CLOUD SPA in a matching themed uniform holding an item related to it; (7) a cute worker of the LIGHTNING FACTORY in a matching themed uniform holding an item related to it. Plain solid pure white background, no ground, no shadow, no text, no letters, no numbers, no logos.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/2ccf1036-0545-4e25-979c-9d0ba47241a7.png"
+   ],
+   "quality": "medium",
+   "resolution": "2k",
+   "aspect_ratio": "16:9"
+  }
+ },
+ {
+  "id": "g10_helpers_09",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "slugs": [
+   "jardim_suspenso",
+   "observatorio_ceu",
+   "templo_sol",
+   "palacio_nuvens"
+  ],
+  "input": {
+   "prompt": "Using the exact character art style of this reference sheet (cute chibi cartoon people, big heads, glossy, saturated colors, same proportions and rendering), draw a NEW character sheet of 4 different cute chibi workers standing in a single row, evenly spaced with wide white space between them, full body, fully clothed, family-friendly, facing the viewer at a slight angle, each one clearly showing their job: (1) a cute worker of the FLOATING GARDEN in a matching themed uniform holding an item related to it; (2) a cute worker of the SKY OBSERVATORY in a matching themed uniform holding an item related to it; (3) a cute worker of the shining SUN TEMPLE in a matching themed uniform holding an item related to it; (4) a cute worker of the magnificent CLOUD PALACE in a matching themed uniform holding an item related to it. Plain solid pure white background, no ground, no shadow, no text, no letters, no numbers, no logos.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/2ccf1036-0545-4e25-979c-9d0ba47241a7.png"
+   ],
+   "quality": "medium",
+   "resolution": "2k",
+   "aspect_ratio": "16:9"
+  }
+ }
+]

@@ -82,7 +82,7 @@ func _unit_tests() -> void:
 	check(praia.size() == 6 and cidade.size() == 12, "6 lotes na praia e 12 na cidade (ilhas de expansão)")
 	check(Layout.district_of("agua") == "praia" and Layout.district_of("shopping") == "cidade",
 			"distrito de cada negócio")
-	check(Layout.BUSINESS_ART.size() == 234, "arte cadastrada para os 234 negócios")
+	check(Layout.BUSINESS_ART.size() == 294, "arte cadastrada para os 294 negócios")
 	var twelve := true
 	for id in Layout.DISTRICT_ORDER.slice(1):
 		twelve = twelve and Layout.DISTRICTS[id].lots.size() == 12 and Layout.DISTRICTS[id].get("pan", false)
@@ -94,7 +94,7 @@ func _unit_tests() -> void:
 	var lots_total := 0
 	for id in Layout.DISTRICT_ORDER:
 		lots_total += Layout.DISTRICTS[id].lots.size()
-	check(Layout.DISTRICT_ORDER.size() == 20 and lots_total == 234, "20 mapas com um lote para cada um dos 234 negócios")
+	check(Layout.DISTRICT_ORDER.size() == 25 and lots_total == 294, "25 mapas com um lote para cada um dos 294 negócios")
 	var lots_apart := true
 	for lots in [praia, cidade]:
 		var points: Array = lots.values()
@@ -369,7 +369,7 @@ func _trail_tests() -> bool:
 	GameState.state.districts = all
 	await trail.open("praia")
 	ids = trail._cards.map(func(c): return c.get_meta("district"))
-	check(ids == Layout.DISTRICT_ORDER + ["em_breve"] and ids.size() == 21, "trilha: 20 mapas + Em breve")
+	check(ids == Layout.DISTRICT_ORDER + ["em_breve"] and ids.size() == 26, "trilha: 25 mapas + Em breve")
 	trail.queue_free()
 	GameState.state = {}
 	return true
@@ -768,7 +768,7 @@ func _integration_test() -> void:
 	check(await GameState.boot(), "boot cria convidado e carrega estado")
 	check(GameState.coins() == "100", "saldo inicial 100")
 	check(not GameState.tutorial_completed(), "conta nova começa com tutorial pendente")
-	check(GameState.businesses().size() == 234, "234 negócios no catálogo (20 mapas)")
+	check(GameState.businesses().size() == 294, "294 negócios no catálogo (25 mapas)")
 	check(not await GameState.purchase("pipoca"), "pipoca recusada sem saldo")
 	check(await GameState.purchase("agua"), "compra do carrinho de água")
 	check(GameState.coins() == "0", "saldo após compra")

@@ -14,7 +14,7 @@ func _ready() -> void:
 	var mode := OS.get_environment("DEMO")
 	if mode == "contratar":
 		Api.session_path = "user://demo_hire.cfg"
-	if mode == "novo":
+	if mode == "novo" or mode == "novo_toque":
 		Api.session_path = "user://demo_novo.cfg"
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(Api.session_path))
 	if mode == "excluir":
@@ -114,6 +114,29 @@ func _ready() -> void:
 		hud.open_map_menu()
 		await snap.call("06_mapa")
 		print("PASSO v12")
+		get_tree().quit()
+		return
+	if mode == "novo_toque":
+		# Jogador novo de verdade: toca no lote do carrinho (como um dedo) e no botão Comprar.
+		var out := OS.get_environment("CAPTURE_DIR")
+		await _wait(3.0)
+		get_viewport().get_texture().get_image().save_png(out.path_join("n1_abertura.png"))
+		var at: Variant = main._tutorial_target("agua", false)
+		print("PASSO alvo ", at)
+		for pressed in [true, false]:
+			var ev := InputEventScreenTouch.new()
+			ev.index = 0
+			ev.position = at
+			ev.pressed = pressed
+			Input.parse_input_event(ev)
+			await get_tree().process_frame
+		await _wait(1.0)
+		get_viewport().get_texture().get_image().save_png(out.path_join("n2_toque.png"))
+		print("PASSO painel ", hud._sheet.visible, " ", hud._action_button.text)
+		hud._action_button.pressed.emit()
+		await _wait(2.5)
+		get_viewport().get_texture().get_image().save_png(out.path_join("n3_comprou.png"))
+		print("PASSO comprou ", GameState.business("agua").get("owned"))
 		get_tree().quit()
 		return
 	if mode == "mapas20":

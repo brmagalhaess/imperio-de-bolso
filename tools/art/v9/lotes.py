@@ -9,13 +9,13 @@ import numpy as np
 from PIL import Image
 
 
-def lots(path: str, min_share: float = 0.006):
+def lots(path: str, min_share: float = 0.006, sat: int = 40):
     im = Image.open(path).convert("RGB")
     w, h = im.size
     a = np.asarray(im).astype(int)
     r, b = a[..., 0], a[..., 2]
     mx, mn = a.max(-1), a.min(-1)
-    mask = (mx > 165) & (mx - mn < 40) & (r >= b - 5)
+    mask = (mx > 165) & (mx - mn < sat) & (r >= b - 5)
     seen = np.zeros_like(mask)
     out = []
     for y0 in range(0, h, 3):
