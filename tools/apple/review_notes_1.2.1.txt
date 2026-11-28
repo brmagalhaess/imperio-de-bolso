@@ -1,6 +1,6 @@
 Thank you for reviewing Império de Bolso (Pocket Empire), an idle city-builder.
 
-No login is needed: the game creates a guest account automatically on first launch and needs an internet connection (our server: https://api-imperio.crowntech.com.br). If you saw an error or blank screen in 1.2.0, version 1.2.1 adds the missing NSUserTrackingUsageDescription (shown by the Google AdMob consent flow) and fixes upgrades reverting on advanced maps.
+No login is needed: the game creates a guest account automatically on first launch and needs an internet connection (our server: https://api-imperio.crowntech.com.br). Version 1.2.0 was rejected under 2.1: our Google AdMob consent setup was requesting the App Tracking Transparency prompt, which closed the app. In 1.2.1 the app no longer requests tracking at all (the AdMob IDFA message was removed for this app; ads are non-personalized on iOS), and we fixed upgrades reverting on advanced maps.
 
 How to test:
 1. Open the app: you start on "Ilha da Praia" with 100 coins. Tap the "Carrinho de Água" lot and tap "Comprar 100".
