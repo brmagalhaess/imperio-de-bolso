@@ -55,8 +55,12 @@ describe("painel admin v3", () => {
     ).json();
     expect(r.totals).toMatchObject({ revenueBRL: 9.8, purchases: 2, refunds: 0, buyers: 1 });
     expect(r.byStore).toEqual([
-      { store: "apple", purchases: 1, revenueBRL: 4.9 },
-      { store: "google", purchases: 1, revenueBRL: 4.9 },
+      { store: "apple", purchases: 1, revenueBRL: 4.9, buyers: 1 },
+      { store: "google", purchases: 1, revenueBRL: 4.9, buyers: 1 },
+    ]);
+    expect(r.totals.players).toBe(1);
+    expect(r.topBuyers).toEqual([
+      expect.objectContaining({ playerId: g.playerId, revenueBRL: 9.8, purchases: 2 }),
     ]);
     expect(r.recent[0]).toMatchObject({ title: expect.any(String), store: expect.any(String) });
 

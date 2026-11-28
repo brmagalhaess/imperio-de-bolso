@@ -112,6 +112,7 @@ Etapas conforme `docs/PROMPT_MESTRE_CODEX.md`. Marque `[x]` só com teste execut
       convide amigos, mapa 2D com ilhas ligadas, aba Progresso no painel
 - [x] Enviar a 1.2.0 às duas lojas (2026-11-27)
 - [x] 1.2.1 (2026-11-28): mapas 21–25, diamante por evolução, evoluções à prova de fechar o jogo, site atualizado
+- [x] Painel v4 (2026-11-28): visão geral, jogadores, economia e receita redesenhados
 - [ ] Quando a 1.2.1 for aprovada nas duas lojas: subir `MIN_APP_VERSION_*` para 1.2.1
 - [ ] Compartilhar convite pela folha nativa do celular (hoje copia o texto)
 - [ ] V1.2b Passe de temporada e cosméticos

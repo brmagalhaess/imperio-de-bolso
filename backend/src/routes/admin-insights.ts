@@ -238,7 +238,7 @@ export async function insightsRoutes(app: FastifyInstance, deps: InsightsDeps): 
   app.get("/revenue", async () => {
     const at = now();
     const since30 = new Date(at.getTime() - 30 * DAY_MS);
-    const [receipts, subs, recent, tests] = await Promise.all([
+    const [receipts, subs, recent, tests, players] = await Promise.all([
       db.purchaseReceipt.findMany({
         where: REAL,
         select: { productId: true, store: true, status: true, createdAt: true, playerId: true },
@@ -264,6 +264,7 @@ export async function insightsRoutes(app: FastifyInstance, deps: InsightsDeps): 
       db.purchaseReceipt.count({
         where: { NOT: REAL, OR: [{ playerId: null }, { player: { staff: false } }] },
       }),
+      db.player.count({ where: { staff: false } }),
     ]);
     const ok = receipts.filter((r) => r.status === "VERIFIED");
     const sum = (list: typeof receipts) =>
@@ -278,6 +279,27 @@ export async function insightsRoutes(app: FastifyInstance, deps: InsightsDeps): 
       byProduct.set(r.productId, row);
     }
     const byStore = (store: string) => ok.filter((r) => r.store === store);
+    const buyersOf = (list: typeof receipts) =>
+      new Set(list.map((r) => r.playerId).filter(Boolean)).size;
+    // Quem mais comprou (só compras pagas), com o nome atual do jogador.
+    const spend = new Map<string, { revenueBRL: number; purchases: number; last: Date }>();
+    for (const r of ok) {
+      if (!r.playerId) continue;
+      const row = spend.get(r.playerId) ?? { revenueBRL: 0, purchases: 0, last: r.createdAt };
+      row.revenueBRL = round2(row.revenueBRL + priceOf(r.productId));
+      row.purchases++;
+      if (r.createdAt > row.last) row.last = r.createdAt;
+      spend.set(r.playerId, row);
+    }
+    const top = [...spend.entries()].sort((a, b) => b[1].revenueBRL - a[1].revenueBRL).slice(0, 10);
+    const names = new Map(
+      (
+        await db.player.findMany({
+          where: { id: { in: top.map(([id]) => id) } },
+          select: { id: true, displayName: true },
+        })
+      ).map((p) => [p.id, p.displayName]),
+    );
     return {
       totals: {
         revenueBRL: sum(ok),
@@ -287,13 +309,23 @@ export async function insightsRoutes(app: FastifyInstance, deps: InsightsDeps): 
         refunds: receipts.length - ok.length,
         /** Compras de teste (Sandbox, testadores, equipe): registradas, fora da receita. */
         testPurchases: tests,
-        buyers: new Set(ok.map((r) => r.playerId).filter(Boolean)).size,
+        buyers: buyersOf(ok),
+        players,
+        refundedBRL: sum(receipts.filter((r) => r.status !== "VERIFIED")),
         activeSubscriptions: Object.fromEntries(subs.map((s) => [s.store, s._count._all])),
       },
       byStore: ["apple", "google"].map((store) => ({
         store,
         purchases: byStore(store).length,
         revenueBRL: sum(byStore(store)),
+        buyers: buyersOf(byStore(store)),
+      })),
+      topBuyers: top.map(([playerId, v]) => ({
+        playerId,
+        displayName: names.get(playerId) ?? "(conta excluída)",
+        revenueBRL: v.revenueBRL,
+        purchases: v.purchases,
+        lastAt: v.last.toISOString(),
       })),
       byProduct: [...byProduct.entries()]
         .map(([productId, v]) => ({

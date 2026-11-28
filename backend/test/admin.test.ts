@@ -47,6 +47,12 @@ describe("painel admin", () => {
       tiers: [1, 0, 0, 0, 0],
     });
     expect(e.flows7d.some((f: { reason: string }) => f.reason === "initial_grant")).toBe(true);
+    const buy = e.flows7d.find((f: { reason: string }) => f.reason === "business_purchase");
+    expect(BigInt(buy.spent)).toBeGreaterThan(0n);
+    expect(buy.earned).toBe("0");
+    expect(BigInt(e.circulation.coins)).toBeGreaterThanOrEqual(0n);
+    expect(e.gemsDaily).toHaveLength(14);
+    expect(e.gemsDaily.at(-1).day).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
   it("progresso mostra temporada, estrelas, mapas abertos, ajudantes e anúncios", async () => {

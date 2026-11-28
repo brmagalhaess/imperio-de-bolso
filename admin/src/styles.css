@@ -371,9 +371,10 @@ button.secondary {
 /* Painel v3 (ADR 0030): indicadores, gráficos, receita e ações de suporte. */
 .section-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 6px 12px;
 }
 
 .charts {
@@ -696,10 +697,12 @@ h2 .pulse {
   padding: 5px 11px;
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .seg button.active {
   color: #fff;
+  background: var(--teal);
 }
 
 .feed {
@@ -929,4 +932,145 @@ small.block {
   border-color: #7ed39a;
   background: #e6f8ec;
   font-weight: 700;
+}
+
+/* --- Economia e Receita (painel v4) --- */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 5px;
+}
+
+.tier-bar {
+  display: flex;
+  height: 12px;
+  min-width: 120px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.tier.t1 {
+  background: #d9ccb0;
+}
+
+.tier.t2 {
+  background: #6fb1ff;
+}
+
+.tier.t3 {
+  background: #9b7df5;
+}
+
+.tier.t4 {
+  background: #ffb347;
+}
+
+.tier.t5 {
+  background: #2fb863;
+}
+
+.flow-title {
+  margin: 12px 0 4px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.flow-title.in {
+  color: var(--green);
+}
+
+.flow-title.out {
+  color: var(--red);
+}
+
+.flow-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 1.1fr) 1fr auto minmax(70px, auto);
+  gap: 10px;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 13.5px;
+}
+
+.flow-row b,
+.flow-row small {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.funnel-bar span.in {
+  background: linear-gradient(90deg, var(--green), #5fd08a);
+}
+
+.funnel-bar span.out {
+  background: linear-gradient(90deg, var(--red), #f08a8a);
+}
+
+tr.clickable {
+  cursor: pointer;
+}
+
+tr.clickable:hover td,
+tr.selected td {
+  background: var(--cream);
+}
+
+tr.selected td:first-child {
+  box-shadow: inset 4px 0 0 var(--teal);
+}
+
+.maps-table td.funnel-name {
+  white-space: nowrap;
+}
+
+.split-bar {
+  display: flex;
+  height: 18px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--cream);
+  margin: 4px 0 10px;
+}
+
+.store-rows {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.store-rows > div {
+  display: grid;
+  grid-template-columns: 12px 1fr auto;
+  gap: 2px 8px;
+  align-items: center;
+}
+
+.store-rows i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.store-rows strong {
+  font-size: 18px;
+}
+
+.store-rows small {
+  grid-column: 2 / -1;
+}
+
+.hero-kpi small {
+  line-height: 1.35;
 }

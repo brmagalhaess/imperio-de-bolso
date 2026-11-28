@@ -2,6 +2,21 @@
 
 Também cumpre o papel de `docs/STATUS.md` citado no adendo do prompt mestre.
 
+## 2026-11-28 — Painel v4: abas Economia e Receita
+
+- **Economia:** indicadores (diamantes e moedas em circulação, ganhos/gastos/saldo de diamantes em
+  7 dias com variação), diamantes por dia (14 dias), "de onde vêm e para onde vão" por moeda,
+  resumo por mapa clicável (jogadores, nível médio, faixas de evolução, % no nível 100) e a
+  tabela de negócios com a barra de evolução. Código em `admin/src/economy.tsx`.
+- **Receita:** indicadores com variação (30 dias, hoje, total com faixa líquida estimada,
+  compradores e conversão, ticket médio, VIP, reembolsos), gráfico por dia (receita, compras,
+  anúncios), divisão por loja, quem mais comprou, produtos com participação e filtro nas compras
+  recentes.
+- Servidor: `/api/admin/economy` ganhou `circulation`, `gemsDaily` e `earned`/`spent` por motivo;
+  `/api/admin/revenue` ganhou `totals.players`, `totals.refundedBRL`, `byStore[].buyers` e
+  `topBuyers`.
+- Testes: Vitest 188/188; painel compilado e conferido no navegador com dados de exemplo locais.
+
 ## 2026-11-28 — 1.2.1: 5 mapas novos, diamante por evolução e evoluções à prova de fechar o jogo
 
 - **Apple rejeitou a 1.2.0 (2.1 App Completeness):** o AdMob tinha a "Explicação sobre o IDFA"

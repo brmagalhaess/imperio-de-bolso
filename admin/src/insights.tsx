@@ -9,6 +9,7 @@ import {
   type Trends,
 } from "./api";
 import { useAdmin, type ViewProps } from "./App";
+import { ago, BigChart, Delta, Kpi as HeroKpi, sum } from "./dashboard";
 
 // Painel admin v3 (ADR 0030): gráficos de tendência, receita das lojas e ações de suporte.
 
@@ -416,99 +417,317 @@ async function revoke(
   }
 }
 
-/** Aba Receita: totais, por loja, por produto e compras recentes (com reembolso manual). */
+const STORE_COLORS: Record<string, string> = {
+  apple: "#0f8f8a",
+  google: "#1f8c48",
+};
+type PurchaseFilter = "all" | "paid" | "refunded" | "test";
+const PURCHASE_FILTERS: [PurchaseFilter, string][] = [
+  ["all", "Todas"],
+  ["paid", "Pagas"],
+  ["refunded", "Reembolsadas"],
+  ["test", "Teste"],
+];
+
+/**
+ * Aba Receita (painel v4): indicadores com variação, gráfico por dia, divisão por loja,
+ * produtos, quem mais comprou e compras recentes (com reembolso manual).
+ */
 export function RevenueView(props: ViewProps) {
   const { data, reload } = useAdmin<Revenue>("/revenue", props);
+  const { data: trends } = useAdmin<Trends>("/trends?days=90", props);
+  const [period, setPeriod] = useState(30);
+  const [filter, setFilter] = useState<PurchaseFilter>("all");
   if (!data) return <p className="muted">Carregando…</p>;
   const t = data.totals;
+  const days = trends?.days ?? [];
+  const rev = (list: TrendDay[]) => sum(list.map((d) => d.revenueBRL));
+  const today = days.at(-1);
+  const yesterday = days.at(-2);
+  const last7 = days.slice(-7);
+  const last30 = days.slice(-30);
+  const prev30 = days.slice(-60, -30);
+  const subsTotal = sum(Object.values(t.activeSubscriptions));
   const subs = Object.entries(t.activeSubscriptions)
     .map(([s, n]) => `${STORE_NAMES[s] ?? s} ${n}`)
     .join(" · ");
+  const storeTotal = sum(data.byStore.map((s) => s.revenueBRL));
+  const productTotal = sum(data.byProduct.map((p) => p.revenueBRL));
   const maxProduct = Math.max(1, ...data.byProduct.map((p) => p.revenueBRL));
+  const all = t.purchases + t.refunds;
+  const recent = data.recent.filter((r) =>
+    filter === "all"
+      ? true
+      : filter === "test"
+        ? r.test
+        : filter === "paid"
+          ? !r.test && r.status === "VERIFIED"
+          : !r.test && r.status !== "VERIFIED",
+  );
   return (
     <>
-      <p className="muted">
-        Só compras reais: as de teste (Sandbox da Apple, testadores do Google e
-        contas da equipe) ficam no registro, marcadas como "Teste", e não entram
-        nos números. Valores brutos pelo preço de tabela (R$); a loja fica com a
-        comissão (15% a 30%).
-      </p>
-      <div className="kpis">
-        <Kpi
+      <div className="toolbar">
+        <span className="muted">
+          Só compras reais, pelo preço de tabela (R$). As de teste ficam no
+          registro, marcadas, e não entram nos números.
+        </span>
+        <button onClick={() => void reload()}>Atualizar</button>
+      </div>
+
+      <section className="hero-kpis">
+        <HeroKpi
+          icon="💰"
           label="Receita (30 dias)"
           value={brl(t.revenue30dBRL)}
-          hint={`${num(t.purchases30d)} compras`}
-          tone="green"
-        />
-        <Kpi
+          color="#1f8c48"
+          spark={last30.length ? last30.map((d) => d.revenueBRL) : undefined}
+        >
+          <Delta
+            now={rev(last30)}
+            before={rev(prev30)}
+            label="vs 30 anteriores"
+          />
+        </HeroKpi>
+        <HeroKpi
+          icon="📅"
+          label="Receita hoje"
+          value={today ? brl(today.revenueBRL) : "—"}
+          color="#0f8f8a"
+        >
+          <Delta
+            now={today?.revenueBRL ?? 0}
+            before={yesterday?.revenueBRL ?? 0}
+            label="vs ontem"
+          />
+          <small className="muted">{brl(rev(last7))} em 7 dias</small>
+        </HeroKpi>
+        <HeroKpi
+          icon="🧾"
           label="Receita total"
           value={brl(t.revenueBRL)}
-          hint={`${num(t.purchases)} compras`}
-        />
-        <Kpi label="Compradores" value={num(t.buyers)} />
-        <Kpi
+          color="#e0a800"
+        >
+          <small className="muted">
+            {num(t.purchases)} compras · depois da comissão das lojas (15% a
+            30%): {brl(t.revenueBRL * 0.7)} a {brl(t.revenueBRL * 0.85)}
+          </small>
+        </HeroKpi>
+        <HeroKpi
+          icon="🛒"
+          label="Compradores"
+          value={num(t.buyers)}
+          color="#ff9f1c"
+        >
+          <small className="muted">
+            {t.players
+              ? `${((t.buyers / t.players) * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% dos ${num(t.players)} jogadores`
+              : "jogadores que já compraram"}
+          </small>
+        </HeroKpi>
+        <HeroKpi
+          icon="🎟️"
           label="Ticket médio"
           value={brl(t.purchases ? t.revenueBRL / t.purchases : 0)}
-        />
-        <Kpi label="Assinantes VIP ativos" value={subs || "0"} tone="orange" />
-        <Kpi
+          color="#8a5cf6"
+        >
+          <small className="muted">
+            {brl(t.buyers ? t.revenueBRL / t.buyers : 0)} por comprador
+            {t.players ? ` · ${brl(t.revenueBRL / t.players)} por jogador` : ""}
+          </small>
+        </HeroKpi>
+        <HeroKpi
+          icon="👑"
+          label="Assinantes VIP ativos"
+          value={num(subsTotal)}
+          color="#e0a800"
+        >
+          <small className="muted">{subs || "nenhuma assinatura ativa"}</small>
+        </HeroKpi>
+        <HeroKpi
+          icon="↩️"
           label="Reembolsos"
           value={num(t.refunds)}
-          tone={t.refunds ? "red" : ""}
-        />
-        <Kpi
-          label="Compras de teste"
-          value={num(t.testPurchases)}
-          hint="Sandbox, testadores e equipe — não contam"
-        />
+          color="#d94f4f"
+        >
+          <small className="muted">
+            {all ? `${Math.round((t.refunds / all) * 100)}% das compras` : "—"}
+            {t.refundedBRL ? ` · ${brl(t.refundedBRL)}` : ""} ·{" "}
+            {num(t.testPurchases)} de teste (fora)
+          </small>
+        </HeroKpi>
+      </section>
+
+      <div className="dash-grid">
+        <section className="panel">
+          <div className="section-head">
+            <h2>Por dia</h2>
+            <select
+              value={period}
+              onChange={(e) => setPeriod(Number(e.target.value))}
+            >
+              <option value={7}>7 dias</option>
+              <option value={30}>30 dias</option>
+              <option value={90}>90 dias</option>
+            </select>
+          </div>
+          {days.length === 0 ? (
+            <p className="muted">Carregando…</p>
+          ) : (
+            <BigChart
+              days={days.slice(-period)}
+              keys={["revenueBRL", "purchases", "adViews"]}
+            />
+          )}
+        </section>
+        <section className="panel">
+          <h2>Por loja</h2>
+          <div className="split-bar">
+            {data.byStore.map((s) =>
+              s.revenueBRL > 0 ? (
+                <span
+                  key={s.store}
+                  style={{
+                    width: `${(s.revenueBRL / storeTotal) * 100}%`,
+                    background: STORE_COLORS[s.store] ?? "var(--orange)",
+                  }}
+                />
+              ) : null,
+            )}
+          </div>
+          <div className="store-rows">
+            {data.byStore.map((s) => (
+              <div key={s.store}>
+                <i
+                  style={{
+                    background: STORE_COLORS[s.store] ?? "var(--orange)",
+                  }}
+                />
+                <span>
+                  {s.store === "apple" ? "🍎 " : "🤖 "}
+                  {STORE_NAMES[s.store] ?? s.store}
+                </span>
+                <strong>{brl(s.revenueBRL)}</strong>
+                <small className="muted">
+                  {storeTotal
+                    ? `${Math.round((s.revenueBRL / storeTotal) * 100)}% · `
+                    : ""}
+                  {num(s.purchases)} compras
+                  {s.buyers !== undefined
+                    ? ` · ${num(s.buyers)} compradores`
+                    : ""}
+                  {t.activeSubscriptions[s.store]
+                    ? ` · ${num(t.activeSubscriptions[s.store]!)} VIP`
+                    : ""}
+                </small>
+              </div>
+            ))}
+          </div>
+          <h2>Quem mais comprou</h2>
+          {!data.topBuyers?.length ? (
+            <p className="muted">Nenhuma compra ainda.</p>
+          ) : (
+            <table className="top-players">
+              <tbody>
+                {data.topBuyers.map((b, i) => (
+                  <tr key={b.playerId}>
+                    <td className="muted">{i + 1}</td>
+                    <td>
+                      <a
+                        href="#"
+                        onClick={(e) => (
+                          e.preventDefault(),
+                          props.openPlayer(b.playerId)
+                        )}
+                      >
+                        {b.displayName}
+                      </a>
+                      <small className="muted block">
+                        {num(b.purchases)}{" "}
+                        {b.purchases === 1 ? "compra" : "compras"} · última{" "}
+                        {ago(b.lastAt, data.serverTime)}
+                      </small>
+                    </td>
+                    <td className="num">
+                      <b>{brl(b.revenueBRL)}</b>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </section>
       </div>
-      <h2>Por loja</h2>
-      <div className="kpis">
-        {data.byStore.map((s) => (
-          <Kpi
-            key={s.store}
-            label={STORE_NAMES[s.store] ?? s.store}
-            value={brl(s.revenueBRL)}
-            hint={`${num(s.purchases)} compras`}
-          />
-        ))}
-      </div>
-      <h2>Por produto</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Produto</th>
-            <th className="num">Preço</th>
-            <th className="num">Vendas</th>
-            <th className="wide">Receita</th>
-            <th className="num" />
-            <th className="num">Reemb.</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.byProduct.map((p) => (
-            <tr key={p.productId}>
-              <td title={p.productId}>{p.title}</td>
-              <td className="num">{brl(p.priceBRL)}</td>
-              <td className="num">{num(p.count)}</td>
-              <td className="wide">
-                <div className="bar">
-                  <div
-                    style={{
-                      width: `${Math.max(2, (p.revenueBRL / maxProduct) * 100)}%`,
-                    }}
-                  />
-                </div>
-              </td>
-              <td className="num">{brl(p.revenueBRL)}</td>
-              <td className="num">{p.refunds || ""}</td>
-            </tr>
+
+      <section className="panel">
+        <h2>Por produto</h2>
+        {data.byProduct.length === 0 ? (
+          <p className="muted">Nenhuma compra ainda.</p>
+        ) : (
+          <table>
+            <thead>
+              <tr>
+                <th>Produto</th>
+                <th className="num">Preço</th>
+                <th className="num">Vendas</th>
+                <th className="wide" />
+                <th className="num">Receita</th>
+                <th className="num">Do total</th>
+                <th className="num">Reemb.</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.byProduct.map((p) => (
+                <tr key={p.productId}>
+                  <td title={p.productId}>{p.title}</td>
+                  <td className="num">{brl(p.priceBRL)}</td>
+                  <td className="num">{num(p.count)}</td>
+                  <td className="wide">
+                    <div className="funnel-bar">
+                      <span
+                        className="in"
+                        style={{
+                          width: `${p.revenueBRL ? Math.max(2, (p.revenueBRL / maxProduct) * 100) : 0}%`,
+                        }}
+                      />
+                    </div>
+                  </td>
+                  <td className="num">
+                    <b>{brl(p.revenueBRL)}</b>
+                  </td>
+                  <td className="num muted">
+                    {productTotal
+                      ? `${Math.round((p.revenueBRL / productTotal) * 100)}%`
+                      : "—"}
+                  </td>
+                  <td className="num">{p.refunds || ""}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
+
+      <div className="section-head">
+        <h2>
+          Compras recentes{" "}
+          <small className="muted">
+            {recent.length} de {data.recent.length}
+          </small>
+        </h2>
+        <div className="seg">
+          {PURCHASE_FILTERS.map(([id, label]) => (
+            <button
+              key={id}
+              className={filter === id ? "active" : ""}
+              onClick={() => setFilter(id)}
+            >
+              {label}
+            </button>
           ))}
-        </tbody>
-      </table>
-      <h2>Compras recentes</h2>
+        </div>
+      </div>
       <PurchaseTable
-        rows={data.recent}
+        rows={recent}
         showPlayer
         openPlayer={props.openPlayer}
         onRevoke={(r) => void revoke(r, props, reload)}

@@ -218,7 +218,8 @@ export async function adminRoutes(app: FastifyInstance, deps: AdminDeps): Promis
   app.get("/economy", async () => {
     const at = now();
     const since = new Date(at.getTime() - 7 * DAY_MS);
-    const [rows, flows] = await Promise.all([
+    const since14 = new Date(dayBounds(at).end.getTime() - 14 * DAY_MS);
+    const [rows, flows, wallets, daily] = await Promise.all([
       db.$queryRaw<
         {
           slug: string;
@@ -248,13 +249,48 @@ export async function adminRoutes(app: FastifyInstance, deps: AdminDeps): Promis
           AND pb.player_id NOT IN (SELECT id FROM players WHERE is_staff)
         GROUP BY b.slug`,
       // Agrupado pelo tipo (parte antes de ":"; ex.: business_upgrade:agua:12 → business_upgrade).
-      db.$queryRaw<{ currency: string; reason: string; total: bigint; count: bigint }[]>`
+      db.$queryRaw<
+        {
+          currency: string;
+          reason: string;
+          total: bigint;
+          earned: bigint | null;
+          spent: bigint | null;
+          count: bigint;
+        }[]
+      >`
         SELECT currency, split_part(reason, ':', 1) AS reason,
-               SUM(delta) AS total, COUNT(*) AS count
+               SUM(delta) AS total,
+               SUM(delta) FILTER (WHERE delta > 0) AS earned,
+               SUM(delta) FILTER (WHERE delta < 0) AS spent,
+               COUNT(*) AS count
         FROM wallet_ledger
         WHERE created_at >= ${since} AND player_id NOT IN (SELECT id FROM players WHERE is_staff)
         GROUP BY currency, split_part(reason, ':', 1)`,
+      db.playerWallet.aggregate({
+        where: { player: REAL_PLAYER },
+        _sum: { coins: true, gems: true },
+      }),
+      // Diamantes por dia (Brasília): quanto entrou e quanto saiu, para ver se sobra ou falta.
+      db.$queryRaw<{ day: string; earned: bigint | null; spent: bigint | null }[]>`
+        SELECT to_char(created_at AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD') AS day,
+               SUM(delta) FILTER (WHERE delta > 0) AS earned,
+               SUM(delta) FILTER (WHERE delta < 0) AS spent
+        FROM wallet_ledger
+        WHERE created_at >= ${since14} AND currency = 'GEMS'
+          AND player_id NOT IN (SELECT id FROM players WHERE is_staff)
+        GROUP BY 1`,
     ]);
+    const dailyByDay = new Map(daily.map((d) => [d.day, d]));
+    const gemsDaily = Array.from({ length: 14 }, (_, i) => {
+      const day = gameDay(new Date(since14.getTime() + i * DAY_MS + DAY_MS / 2));
+      const d = dailyByDay.get(day);
+      return {
+        day,
+        earned: Number(toBig(d?.earned ?? 0n)),
+        spent: Number(-toBig(d?.spent ?? 0n)),
+      };
+    });
     const bySlug = new Map(rows.map((r) => [r.slug, r]));
     return {
       businesses: BUSINESS_CATALOG.map((b) => {
@@ -276,9 +312,16 @@ export async function adminRoutes(app: FastifyInstance, deps: AdminDeps): Promis
           currency: f.currency,
           reason: f.reason,
           total: toBig(f.total).toString(),
+          earned: toBig(f.earned ?? 0n).toString(),
+          spent: (-toBig(f.spent ?? 0n)).toString(),
           count: Number(f.count),
         }))
         .sort((a, b) => (BigInt(b.total) > BigInt(a.total) ? 1 : -1)),
+      circulation: {
+        coins: (wallets._sum.coins ?? 0n).toString(),
+        gems: (wallets._sum.gems ?? 0n).toString(),
+      },
+      gemsDaily,
     };
   });
 

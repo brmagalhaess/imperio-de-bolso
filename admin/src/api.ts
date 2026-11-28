@@ -106,7 +106,17 @@ export interface Economy {
     maxLevel: number | null;
     tiers: number[];
   }[];
-  flows7d: { currency: string; reason: string; total: string; count: number }[];
+  flows7d: {
+    currency: string;
+    reason: string;
+    total: string;
+    /** Só as entradas (positivo) e só as saídas (em valor positivo). */
+    earned?: string;
+    spent?: string;
+    count: number;
+  }[];
+  circulation?: { coins: string; gems: string };
+  gemsDaily?: { day: string; earned: number; spent: number }[];
 }
 
 export interface Ranking {
@@ -264,9 +274,23 @@ export interface Revenue {
     refunds: number;
     testPurchases: number;
     buyers: number;
+    players?: number;
+    refundedBRL?: number;
     activeSubscriptions: Record<string, number>;
   };
-  byStore: { store: string; purchases: number; revenueBRL: number }[];
+  byStore: {
+    store: string;
+    purchases: number;
+    revenueBRL: number;
+    buyers?: number;
+  }[];
+  topBuyers?: {
+    playerId: string;
+    displayName: string;
+    revenueBRL: number;
+    purchases: number;
+    lastAt: string;
+  }[];
   byProduct: {
     productId: string;
     title: string;

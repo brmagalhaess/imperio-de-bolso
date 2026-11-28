@@ -35,12 +35,12 @@ export interface Live {
   serverTime: string;
 }
 
-const num = (v: number) => v.toLocaleString("pt-BR");
-const brl = (v: number) =>
+export const num = (v: number) => v.toLocaleString("pt-BR");
+export const brl = (v: number) =>
   v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const pct = (v: number | null) =>
   v === null ? "—" : `${Math.round(v * 100)}%`;
-const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+export const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
 /** "há 3 min", "há 2 h", "há 4 d". */
 export function ago(iso: string | null, nowIso: string): string {
@@ -110,7 +110,7 @@ function describe(
 }
 
 /** Variação entre dois valores: seta, cor e texto. */
-function Delta({
+export function Delta({
   now,
   before,
   label,
@@ -158,7 +158,7 @@ function Spark({ values, color }: { values: number[]; color: string }) {
   );
 }
 
-function Kpi(props: {
+export function Kpi(props: {
   icon: string;
   label: string;
   value: string;
@@ -296,10 +296,20 @@ const SERIES: {
 ];
 
 /** Gráfico de área grande: escolha o indicador e passe o mouse para ver o dia. */
-export function BigChart({ days }: { days: TrendDay[] }) {
-  const [key, setKey] = useState<keyof TrendDay>("activePlayers");
+export function BigChart({
+  days,
+  keys,
+}: {
+  days: TrendDay[];
+  /** Indicadores oferecidos (na ordem dada); sem isto, todos. */
+  keys?: (keyof TrendDay)[];
+}) {
+  const options = keys
+    ? keys.map((k) => SERIES.find((s) => s.key === k)!)
+    : SERIES;
+  const [key, setKey] = useState<keyof TrendDay>(options[0]!.key);
   const [hover, setHover] = useState<number | null>(null);
-  const serie = SERIES.find((s) => s.key === key)!;
+  const serie = options.find((s) => s.key === key)!;
   const values = days.map((d) => Number(d[key]));
   const max = Math.max(1, ...values);
   const W = 800;
@@ -317,7 +327,7 @@ export function BigChart({ days }: { days: TrendDay[] }) {
     <div className="big-chart">
       <div className="big-chart-head">
         <div className="seg">
-          {SERIES.map((s) => (
+          {options.map((s) => (
             <button
               key={s.key}
               className={s.key === key ? "active" : ""}

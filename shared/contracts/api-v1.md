@@ -293,7 +293,11 @@ em `POST /store/buy` → `200 { bought, turboUntil, state }` (soma tempo se já 
 
 - `GET /api/admin/trends?days=7..90` → `{ days: [{ day, newPlayers, activePlayers, purchases,
   revenueBRL, adViews, prestiges }] }`.
-- `GET /api/admin/revenue` → `{ totals, byStore, byProduct, recent }`.
+- `GET /api/admin/revenue` → `{ totals, byStore, byProduct, topBuyers, recent }` (`totals` traz
+  também `players` e `refundedBRL`; `byStore[]` traz `buyers`; `topBuyers[]` =
+  `{ playerId, displayName, revenueBRL, purchases, lastAt }`, até 10).
+- `GET /api/admin/economy` → `{ businesses, flows7d: [{ currency, reason, total, earned, spent,
+  count }], circulation: { coins, gems }, gemsDaily: [{ day, earned, spent }] }` (14 dias).
 - `POST /api/admin/players/:id/gems` `{ amount, note }` + header `Idempotency-Key` → `{ playerId, gems }`.
 - `POST /api/admin/purchases/revoke` `{ store, transactionId }` → `{ alreadyRevoked, shortfall }`.
 - `GET /api/admin/players/:id/purchases` → `{ purchases: [...] }`.

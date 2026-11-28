@@ -3,7 +3,6 @@ import {
   adminGet,
   adminPost,
   ApiError,
-  type Economy,
   type EventRow,
   getToken,
   type Overview,
@@ -22,6 +21,7 @@ import {
   StoresSection,
   RevenueView,
 } from "./insights";
+import { EconomyView } from "./economy";
 import {
   ago,
   Dashboard,
@@ -33,7 +33,7 @@ import {
 // Painel administrativo (docs/README.md §3; ADR 0021/0030): visão geral com tendências, receita,
 // economia, ranking, moderação, jogadores (com ações de suporte) e eventos.
 
-const fmt = (v: string | number) => {
+export const fmt = (v: string | number) => {
   try {
     return BigInt(v).toLocaleString("pt-BR");
   } catch {
@@ -41,7 +41,7 @@ const fmt = (v: string | number) => {
   }
 };
 /** Número grande abreviado como no jogo (1,2 mi · 3,4 bi · 5,6 tri …). */
-const short = (v: string | number) => {
+export const short = (v: string | number) => {
   let n: number;
   try {
     n = Number(BigInt(v));
@@ -68,7 +68,7 @@ const pct = (v: number | null) =>
 const when = (iso: string | null) =>
   iso ? new Date(iso).toLocaleString("pt-BR") : "—";
 
-const DISTRICT_NAMES: Record<string, string> = {
+export const DISTRICT_NAMES: Record<string, string> = {
   praia: "Ilha da Praia",
   cidade: "Cidade",
   porto: "Porto da Marina",
@@ -95,7 +95,8 @@ const DISTRICT_NAMES: Record<string, string> = {
   robos: "Cidade dos Robôs",
   nuvens: "Reino das Nuvens",
 };
-const districtName = (d: string | null) => (d ? (DISTRICT_NAMES[d] ?? d) : "—");
+export const districtName = (d: string | null) =>
+  d ? (DISTRICT_NAMES[d] ?? d) : "—";
 
 /** Motivos do ledger em português, pelo prefixo antes de ":" (o código fica no title). */
 const REASONS: Record<string, string> = {
@@ -120,7 +121,7 @@ const REASONS: Record<string, string> = {
   refund: "Reembolso",
   admin_grant: "Diamantes do suporte",
 };
-const reasonName = (r: string) => {
+export const reasonName = (r: string) => {
   const [base, detail] = r.split(":");
   const name = REASONS[base ?? r] ?? r;
   return detail && name !== r ? `${name} · ${detail}` : name;
@@ -410,109 +411,6 @@ function OverviewView(props: ViewProps) {
           </tbody>
         </table>
       )}
-    </>
-  );
-}
-
-const TIER_LABELS = ["1–9", "10–24", "25–49", "50–99", "100"];
-
-function EconomyView(props: ViewProps) {
-  const { data, reload } = useAdmin<Economy>("/economy", props);
-  const [district, setDistrict] = useState("");
-  const rows = useMemo(
-    () =>
-      (data?.businesses ?? []).filter(
-        (b) => !district || b.district === district,
-      ),
-    [data, district],
-  );
-  if (!data) return <p className="muted">Carregando…</p>;
-  const maxOwners = Math.max(1, ...data.businesses.map((b) => b.owners));
-  return (
-    <>
-      <div className="toolbar">
-        <select value={district} onChange={(e) => setDistrict(e.target.value)}>
-          <option value="">
-            Todos os mapas ({data.businesses.length} negócios)
-          </option>
-          {Object.entries(DISTRICT_NAMES).map(([id, name]) => (
-            <option key={id} value={id}>
-              {name}
-            </option>
-          ))}
-        </select>
-        <button onClick={() => void reload()}>Atualizar</button>
-      </div>
-      <h2>Negócios</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Negócio</th>
-            <th>Mapa</th>
-            <th className="num">Preço</th>
-            <th className="num">Donos</th>
-            <th></th>
-            <th className="num">Ajudantes</th>
-            <th className="num">Nível médio</th>
-            <th className="num">Maior</th>
-            {TIER_LABELS.map((t) => (
-              <th
-                key={t}
-                className="num"
-                title="jogadores com o negócio nesta faixa de visual"
-              >
-                Nv {t}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((b) => (
-            <tr key={b.slug}>
-              <td>{b.name}</td>
-              <td className="muted">{districtName(b.district)}</td>
-              <td className="num">{short(b.cost)}</td>
-              <td className="num">{fmt(b.owners)}</td>
-              <td className="wide">
-                <Bar value={b.owners} max={maxOwners} />
-              </td>
-              <td className="num">{fmt(b.helpers)}</td>
-              <td className="num">
-                {b.avgLevel === null ? "—" : b.avgLevel.toFixed(1)}
-              </td>
-              <td className="num">{b.maxLevel ?? "—"}</td>
-              {b.tiers.map((t, i) => (
-                <td key={i} className="num muted">
-                  {t || ""}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <h2>Entradas e saídas nos últimos 7 dias</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Motivo</th>
-            <th>Moeda</th>
-            <th className="num">Total</th>
-            <th className="num">Lançamentos</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.flows7d.map((f) => (
-            <tr key={`${f.currency}-${f.reason}`}>
-              <td title={f.reason}>{reasonName(f.reason)}</td>
-              <td>{f.currency === "GEMS" ? "Diamantes" : "Moedas"}</td>
-              <td className={`num ${f.total.startsWith("-") ? "neg" : "pos"}`}>
-                {f.currency === "GEMS" ? fmt(f.total) : short(f.total)}
-              </td>
-              <td className="num">{fmt(f.count)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
     </>
   );
 }
