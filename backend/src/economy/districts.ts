@@ -2,6 +2,7 @@
 // Para comprar num distrito é preciso possuir todos os negócios do distrito anterior.
 // Mapas 5–8 (2026-10-14): Polo Industrial, Serra Nevada, Ilha Paraíso e Centro Espacial.
 // Mapas 9–20 (2026-10-25, ADR 0034): outros planetas e cidades engraçadas.
+// Mapas 21–25 (2026-11-28): Egito Antigo, Velho Oeste, Reino Medieval, Cidade dos Robôs e Reino das Nuvens.
 export const DISTRICTS = [
   "praia",
   "cidade",
@@ -23,6 +24,11 @@ export const DISTRICTS = [
   "saturno",
   "gelatina",
   "galaxia",
+  "egito",
+  "oeste",
+  "medieval",
+  "robos",
+  "nuvens",
 ] as const;
 export type District = (typeof DISTRICTS)[number];
 

@@ -66,6 +66,11 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
       ["saturno", "Senhor dos anéis", "Construa os 12 negócios dos Anéis de Saturno", 70],
       ["gelatina", "Rei da gelatina", "Construa os 12 negócios do Planeta Gelatina", 75],
       ["galaxia", "Imperador galáctico", "Construa os 12 negócios do Império Galáctico", 100],
+      ["egito", "Faraó dos negócios", "Construa os 12 negócios do Egito Antigo", 105],
+      ["oeste", "Rei do faroeste", "Construa os 12 negócios do Velho Oeste", 110],
+      ["medieval", "Senhor do castelo", "Construa os 12 negócios do Reino Medieval", 115],
+      ["robos", "Mestre dos robôs", "Construa os 12 negócios da Cidade dos Robôs", 120],
+      ["nuvens", "Rei das nuvens", "Construa os 12 negócios do Reino das Nuvens", 150],
     ] as const
   ).map(([district, title, description, rewardGems]) => ({
     id: `${district}_complete`,

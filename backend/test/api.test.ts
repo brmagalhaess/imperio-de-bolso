@@ -71,13 +71,13 @@ describe("saúde e autenticação", () => {
 });
 
 describe("catálogo e estado", () => {
-  it("lista os 234 negócios (20 mapas), nenhum comprado, com saldo em string", async () => {
+  it("lista os 294 negócios (25 mapas), nenhum comprado, com saldo em string", async () => {
     const guest = await newGuest(ctx.app);
     const res = await get(ctx.app, guest, "/player/state");
     expect(res.statusCode).toBe(200);
     const state = res.json();
     expect(state.wallet).toEqual({ coins: "100", gems: "0" });
-    expect(state.businesses).toHaveLength(234);
+    expect(state.businesses).toHaveLength(294);
     expect(state.businesses.every((b: { owned: boolean }) => !b.owned)).toBe(true);
     expect(state.businesses[0]).toMatchObject({
       slug: "agua",
@@ -88,7 +88,7 @@ describe("catálogo e estado", () => {
     expect(state.serverTime).toBe("2026-01-01T12:00:00.000Z");
 
     const list = await get(ctx.app, guest, "/businesses");
-    expect(list.json().businesses).toHaveLength(234);
+    expect(list.json().businesses).toHaveLength(294);
   });
 });
 

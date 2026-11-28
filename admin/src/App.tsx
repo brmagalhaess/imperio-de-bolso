@@ -83,6 +83,11 @@ const DISTRICT_NAMES: Record<string, string> = {
   saturno: "Anéis de Saturno",
   gelatina: "Planeta Gelatina",
   galaxia: "Império Galáctico",
+  egito: "Egito Antigo",
+  oeste: "Velho Oeste",
+  medieval: "Reino Medieval",
+  robos: "Cidade dos Robôs",
+  nuvens: "Reino das Nuvens",
 };
 const districtName = (d: string | null) => (d ? (DISTRICT_NAMES[d] ?? d) : "—");
 

@@ -12,7 +12,7 @@ import {
 const agua = BUSINESS_CATALOG[0]!;
 
 describe("fórmulas de economia", () => {
-  it("catálogo: 20 mapas, praia com 6 negócios e os outros com 12 cada", () => {
+  it("catálogo: 25 mapas, praia com 6 negócios e os outros com 12 cada", () => {
     const byDistrict = (d: string) =>
       BUSINESS_CATALOG.filter((b) => b.district === d).map((b) => b.slug);
     expect(byDistrict("praia")).toEqual([
@@ -37,9 +37,9 @@ describe("fórmulas de economia", () => {
       "livraria",
       "pet_shop",
     ]);
-    expect(DISTRICTS).toHaveLength(20);
+    expect(DISTRICTS).toHaveLength(25);
     for (const d of DISTRICTS.slice(1)) expect(byDistrict(d)).toHaveLength(BUSINESSES_PER_MAP);
-    expect(BUSINESS_CATALOG).toHaveLength(234);
+    expect(BUSINESS_CATALOG).toHaveLength(294);
     // Cada negócio custa mais que o anterior (progressão contínua entre mapas).
     for (let i = 1; i < BUSINESS_CATALOG.length; i++)
       expect(BUSINESS_CATALOG[i]!.cost).toBeGreaterThan(BUSINESS_CATALOG[i - 1]!.cost);

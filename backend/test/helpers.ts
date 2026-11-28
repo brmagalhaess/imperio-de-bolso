@@ -124,7 +124,7 @@ export async function coinsOf(db: Db, playerId: string): Promise<bigint> {
 }
 
 /** Libera os `count` primeiros mapas (testes que não são sobre a regra de liberar mapa). */
-export async function openMaps(db: Db, playerId: string, count = 20): Promise<void> {
+export async function openMaps(db: Db, playerId: string, count = 25): Promise<void> {
   await db.player.update({ where: { id: playerId }, data: { unlockedMaps: count } });
 }
 
