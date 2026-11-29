@@ -31,15 +31,31 @@ func unit_id() -> String:
 	return TEST_UNIT_ANDROID if android else TEST_UNIT_IOS
 
 
-## Consentimento (UMP: LGPD/GDPR e, se configurado no AdMob, a pergunta de rastreamento da
-## Apple) e depois o SDK. Chamar quando a Loja abrir ou o primeiro anúncio for pedido.
+## Consentimento (UMP: LGPD/GDPR) e depois o SDK. Chamar quando a Loja abrir ou o primeiro
+## anúncio for pedido. No iPhone o jogo não rastreia (decisão do titular; Apple 5.1.2 em
+## 2026-11-29): sem o aviso do Google, que fala em rastreamento, e só anúncios não personalizados.
 func start() -> void:
 	if _started or not available():
 		return
 	_started = true
+	if not _tracks():
+		_init_sdk()
+		return
 	var ump: GDScript = load(API + "ump/api/UserMessagingPlatform.gd")
 	var params: Object = load(API + "ump/core/ConsentRequestParameters.gd").new()
 	ump.consent_information.update(params, func(): _load_consent_form(ump), func(_err): _init_sdk())
+
+
+## Só o Android usa consentimento para anúncios personalizados; o iPhone nunca rastreia.
+static func _tracks() -> bool:
+	return OS.get_name() != "iOS"
+
+
+func _request() -> Object:
+	var request: Object = load(API + "api/core/AdRequest.gd").new()
+	if not _tracks():
+		request.extras = {"npa": "1"}
+	return request
 
 
 func _load_consent_form(ump: GDScript) -> void:
@@ -80,7 +96,7 @@ func _load_ad() -> void:
 	callback.on_ad_failed_to_load = func(error: Object):
 		_loading = false
 		print("AdMob: anúncio não carregou (", error.message, ")")
-	load(API + "api/RewardedAdLoader.gd").new().load(unit_id(), load(API + "api/core/AdRequest.gd").new(), callback)
+	load(API + "api/RewardedAdLoader.gd").new().load(unit_id(), _request(), callback)
 
 
 ## Mostra o anúncio ligado à sessão do servidor. Devolve {shown, earned}: shown falso = não havia
