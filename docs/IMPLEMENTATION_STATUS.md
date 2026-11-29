@@ -2,6 +2,16 @@
 
 Também cumpre o papel de `docs/STATUS.md` citado no adendo do prompt mestre.
 
+## 2026-11-29 — Apple rejeitou a 1.2.1 (5.1.2): aviso de consentimento sem ATT
+
+- Motivo: o aviso de GDPR do Google (UMP) apareceu para o revisor e fala em rastreamento, e o app
+  não pede a permissão da Apple (ATT). A Apple ofereceu aprovar como correção de bugs.
+- Resposta enviada no App Store Connect pedindo a aprovação da 1.2.1 agora e prometendo o ajuste
+  na 1.2.2. Aguardando a Apple.
+- Correção já no código (`game/scripts/admob_ads.gd`): no iPhone o jogo não mostra o aviso do
+  Google e pede só anúncios não personalizados (`npa=1`); Android segue igual. Sem teste em
+  aparelho ainda (só os 168 unitários). **A 1.2.2 do iOS precisa sair com isto.**
+
 ## 2026-11-28 — Painel v4: abas Economia e Receita
 
 - **Economia:** indicadores (diamantes e moedas em circulação, ganhos/gastos/saldo de diamantes em
