@@ -48,7 +48,7 @@ services:
       PURCHASES_PLATFORMS: ${PURCHASES_PLATFORMS:-ios}
       # Atualização obrigatória por plataforma (vazio = o jogo só sugere atualizar).
       MIN_APP_VERSION_IOS: ${MIN_APP_VERSION_IOS:-1.1.0}
-      MIN_APP_VERSION_ANDROID: ${MIN_APP_VERSION_ANDROID:-1.1.0}
+      MIN_APP_VERSION_ANDROID: ${MIN_APP_VERSION_ANDROID:-1.2.1}
       APPLE_BUNDLE_ID: ${APPLE_BUNDLE_ID:-br.com.imperiodebolso.game}
       # Google Play Billing (ADR 0028): conta de serviço (base64 do JSON) para verificar compras.
       GOOGLE_PLAY_PACKAGE: ${GOOGLE_PLAY_PACKAGE:-br.com.imperiodebolso.game}

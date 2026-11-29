@@ -115,8 +115,8 @@ Etapas conforme `docs/PROMPT_MESTRE_CODEX.md`. Marque `[x]` só com teste execut
 - [x] Painel v4 (2026-11-28): visão geral, jogadores, economia e receita redesenhados
 - [x] iOS 1.2.2 (build 21) enviado em 2026-11-29: iPhone sem aviso de consentimento e anúncios
       não personalizados (Apple 5.1.2); anúncio testado no aparelho pelo titular
-- [ ] Quando a Apple aprovar a 1.2.2: `MIN_APP_VERSION_IOS` = 1.2.2 e `MIN_APP_VERSION_ANDROID` = 1.2.1
-      (Android 1.2.1 já publicado)
+- [x] `MIN_APP_VERSION_ANDROID` = 1.2.1 (2026-11-29, Android 1.2.1 publicado para todos)
+- [ ] Quando a Apple aprovar a 1.2.2: `MIN_APP_VERSION_IOS` = 1.2.2
 - [ ] Compartilhar convite pela folha nativa do celular (hoje copia o texto)
 - [ ] V1.2b Passe de temporada e cosméticos
 - [ ] Fichas das lojas e políticas em inglês/espanhol (lançamento fora do Brasil)
