@@ -11,6 +11,11 @@ Também cumpre o papel de `docs/STATUS.md` citado no adendo do prompt mestre.
 - Correção já no código (`game/scripts/admob_ads.gd`): no iPhone o jogo não mostra o aviso do
   Google e pede só anúncios não personalizados (`npa=1`); Android segue igual. Sem teste em
   aparelho ainda (só os 168 unitários). **A 1.2.2 do iOS precisa sair com isto.**
+- **Mesmo dia:** titular testou o anúncio no iPhone (build de desenvolvimento) e mandou enviar.
+  iOS **1.2.2 (build 21)** enviado e em "Aguardando revisão" (submissão nova; a da 1.2.1 foi
+  encerrada, a 1.2.1 não chega à loja no iOS). Notas em `tools/apple/review_notes_1.2.2.txt`.
+- Google Play: 1.2.1 (código 12) publicada para todos; a 1.2.2 é só do iOS (Android não muda).
+  Depois da aprovação da Apple: `MIN_APP_VERSION_IOS` = 1.2.2 e `MIN_APP_VERSION_ANDROID` = 1.2.1.
 
 ## 2026-11-28 — Painel v4: abas Economia e Receita
 
