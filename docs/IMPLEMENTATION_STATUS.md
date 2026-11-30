@@ -2,6 +2,11 @@
 
 Também cumpre o papel de `docs/STATUS.md` citado no adendo do prompt mestre.
 
+## 2026-11-30 — Apple aprovou a 1.2.2
+
+- iOS 1.2.2 (build 21) aprovada e no ar na App Store; Android 1.2.1 no ar no Google Play.
+- Versão mínima no servidor: iOS 1.2.2, Android 1.2.1 (padrões em `docker-compose.prod.yml`).
+
 ## 2026-11-29 — Apple rejeitou a 1.2.1 (5.1.2): aviso de consentimento sem ATT
 
 - Motivo: o aviso de GDPR do Google (UMP) apareceu para o revisor e fala em rastreamento, e o app
