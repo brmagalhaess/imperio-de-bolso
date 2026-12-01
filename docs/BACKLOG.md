@@ -117,6 +117,9 @@ Etapas conforme `docs/PROMPT_MESTRE_CODEX.md`. Marque `[x]` só com teste execut
       não personalizados (Apple 5.1.2); anúncio testado no aparelho pelo titular
 - [x] `MIN_APP_VERSION_ANDROID` = 1.2.1 (2026-11-29, Android 1.2.1 publicado para todos)
 - [x] Apple aprovou a 1.2.2 (2026-11-30, no ar na App Store); `MIN_APP_VERSION_IOS` = 1.2.2
+- [x] Eventos de datas comemorativas (ADR 0036): servidor, painel com lembretes, jogo 1.3.0 e arte do Natal
+- [ ] Publicar a 1.3.0 nas duas lojas e ligar o Natal no painel
+- [ ] Arte das cidades para Carnaval, Páscoa, Festa Junina e Halloween (hoje só efeito animado)
 - [ ] Compartilhar convite pela folha nativa do celular (hoje copia o texto)
 - [ ] V1.2b Passe de temporada e cosméticos
 - [ ] Fichas das lojas e políticas em inglês/espanhol (lançamento fora do Brasil)

@@ -2,6 +2,24 @@
 
 Também cumpre o papel de `docs/STATUS.md` citado no adendo do prompt mestre.
 
+## 2026-12-01 — Eventos de datas comemorativas (ADR 0036) e versão 1.3.0
+
+- **Servidor:** catálogo de 10 temas (`economy/seasonal.ts`) com janelas sugeridas por ano;
+  tabelas `live_events` e `player_live_events` (migração escrita à mão, só tabelas novas);
+  lucro extra em todos os mapas durante o evento; `liveEvent` no estado; `GET /live-event` e
+  `POST /live-event/claim` (3 metas: 10/25/60 diamantes); admin `/live-events` (calendário com
+  lembretes, agendar/ligar, encerrar/cancelar).
+- **Painel:** aba "Datas e eventos" (calendário, ativar com datas e bônus editáveis, ligados e
+  encerrados) e faixa de lembrete no topo de todas as abas + selo no menu quando há data
+  atrasada ou chegando em 14 dias sem agendamento.
+- **Jogo 1.3.0:** botão lateral com a cor do tema, menu com as 3 metas, efeito animado (neve,
+  fogos, confete…) e cenário enfeitado baixado do site (`/eventos/<tema>/<mapa>.jpg`, guardado
+  em `user://arte/`). Textos em pt/en/es.
+- **Arte do Natal:** 25 mapas gerados como edição da ilha original (3 variações por mapa, escolha
+  automática que mantém os lotes no lugar). Ano Novo usa a mesma arte com fogos.
+- Testes: Vitest 191/191 (novo `live-events.test.ts`); Godot 168 unitários e 214 com a API;
+  captura real do jogo com o Natal ligado (cenário baixado, botão e menu).
+
 ## 2026-11-30 — Apple aprovou a 1.2.2
 
 - iOS 1.2.2 (build 21) aprovada e no ar na App Store; Android 1.2.1 no ar no Google Play.
