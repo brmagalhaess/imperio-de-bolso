@@ -1,0 +1,127 @@
+{
+ "praia": {
+  "file": "g11_natal_praia_v03.png",
+  "max": 3.3,
+  "ok": true
+ },
+ "cidade": {
+  "file": "g11_natal_teste_cidade_v01.png",
+  "max": 4.8,
+  "ok": true
+ },
+ "porto": {
+  "file": "g11_natal_porto_v02.png",
+  "max": 6.6,
+  "ok": true
+ },
+ "centro": {
+  "file": "g11_natal_centro_v02.png",
+  "max": 5.6,
+  "ok": true
+ },
+ "industrial": {
+  "file": "g11_natal_industrial_v02.png",
+  "max": 3.6,
+  "ok": true
+ },
+ "serra": {
+  "file": "g11_natal_serra_v02.png",
+  "max": 4.2,
+  "ok": true
+ },
+ "ilha": {
+  "file": "g11_natal_ilha_v01.png",
+  "max": 5.0,
+  "ok": true
+ },
+ "espaco": {
+  "file": "g11_natal_espaco_v01.png",
+  "max": 4.6,
+  "ok": true
+ },
+ "piratas": {
+  "file": "g11_natal_piratas_v03.png",
+  "max": 4.7,
+  "ok": true
+ },
+ "atlantida": {
+  "file": "g11_natal_atlantida_v01.png",
+  "max": 3.3,
+  "ok": true
+ },
+ "dinos": {
+  "file": "g11_natal_dinos_v01.png",
+  "max": 7.3,
+  "ok": true
+ },
+ "pinguins": {
+  "file": "g11_natal_pinguins_v01.png",
+  "max": 3.1,
+  "ok": true
+ },
+ "doces": {
+  "file": "g11_natal_doces_v01.png",
+  "max": 3.9,
+  "ok": true
+ },
+ "brinquedos": {
+  "file": "g11_natal_brinquedos_v02.png",
+  "max": 5.7,
+  "ok": true
+ },
+ "lua": {
+  "file": "g11_natal_lua_v03.png",
+  "max": 5.0,
+  "ok": true
+ },
+ "marte": {
+  "file": "g11_natal_marte_v02.png",
+  "max": 5.5,
+  "ok": true
+ },
+ "gatos": {
+  "file": "g11_natal_gatos_v01.png",
+  "max": 4.9,
+  "ok": true
+ },
+ "saturno": {
+  "file": "g11_natal_saturno_v01.png",
+  "max": 4.7,
+  "ok": true
+ },
+ "gelatina": {
+  "file": "g11_natal_gelatina_v02.png",
+  "max": 5.7,
+  "ok": true
+ },
+ "galaxia": {
+  "file": "g11_natal_galaxia_v03.png",
+  "max": 5.7,
+  "ok": true
+ },
+ "egito": {
+  "file": "g11_natal_egito_v02.png",
+  "max": 8.5,
+  "ok": true
+ },
+ "oeste": {
+  "file": "g11_natal_oeste_v02.png",
+  "max": 5.9,
+  "ok": true
+ },
+ "medieval": {
+  "file": "g11_natal_medieval_v03.png",
+  "max": 5.2,
+  "ok": true
+ },
+ "robos": {
+  "file": "g11_natal_robos_v01.png",
+  "max": 3.9,
+  "ok": true
+ },
+ "nuvens": {
+  "file": "g11_natal_nuvens_v03.png",
+  "max": 5.5,
+  "ok": true
+ }
+}
