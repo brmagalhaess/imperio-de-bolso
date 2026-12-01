@@ -1,0 +1,67 @@
+[
+ {
+  "id": "g10_egito_ilha",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 2,
+  "input": {
+   "prompt": "Edit this image into a ANCIENT EGYPT desert town district and zoom the camera out. Show ONE single island tile that takes about 60 percent of the image width, centered, COMPLETELY visible with all four corners of the island inside the picture and nothing cut by the image edges. Keep the exact same glossy cartoon mobile city-builder art style, the same isometric camera angle and the exact same layout of roads with crosswalks. There are fourteen lots in the reference: keep EXACTLY the TWELVE lots of the middle as large EMPTY flat building lots (plain light concrete plazas, nothing on them) in the same arrangement; ONLY the single lot at the very top corner and the single lot at the very bottom corner become decorations: at the top a small golden pyramid, and at the bottom an oasis pond with palm trees. The tile edges get golden desert sand, palm trees, small sphinx statues, clay pots and a blue river oasis. All around the island, on every side and up to all four image edges, there is only a calm blue Nile river with gentle small waves, uniform and continuous, with no horizon, no sky line, no far objects and no other islands. Bright and cheerful. No buildings on the twelve lots. No bridges. No people, no cars, no text, no letters, no numbers, no logos, no flags, no UI.",
+   "image_urls": [
+    "https://d3u0tzju9qaucj.cloudfront.net/e5fad75c-993f-4fb8-b3a6-e491ac8a1ee2/01a215a9-5ba7-701c-a79b-4dbe5fa8a610/b55434ac-9ad7-419d-b899-59f4c92c3f70.png"
+   ],
+   "aspect_ratio": "3:4",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_oeste_ilha",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 2,
+  "input": {
+   "prompt": "Edit this image into a funny WILD WEST cowboy town district and zoom the camera out. Show ONE single island tile that takes about 60 percent of the image width, centered, COMPLETELY visible with all four corners of the island inside the picture and nothing cut by the image edges. Keep the exact same glossy cartoon mobile city-builder art style, the same isometric camera angle and the exact same layout of roads with crosswalks. There are fourteen lots in the reference: keep EXACTLY the TWELVE lots of the middle as large EMPTY flat building lots (plain light concrete plazas, nothing on them) in the same arrangement; ONLY the single lot at the very top corner and the single lot at the very bottom corner become decorations: at the top a water tower made of wood, and at the bottom a corral with cute horses. The tile edges get dry orange desert, cactuses, wooden fences, hay bales and wagon wheels; the roads are dusty dirt roads. All around the island, on every side and up to all four image edges, there is only a calm blue lake with gentle small waves, uniform and continuous, with no horizon, no sky line, no far objects and no other islands. Bright and cheerful. No buildings on the twelve lots. No bridges. No people, no cars, no text, no letters, no numbers, no logos, no flags, no UI.",
+   "image_urls": [
+    "https://d3u0tzju9qaucj.cloudfront.net/e5fad75c-993f-4fb8-b3a6-e491ac8a1ee2/01a215a9-5ba7-701c-a79b-4dbe5fa8a610/b55434ac-9ad7-419d-b899-59f4c92c3f70.png"
+   ],
+   "aspect_ratio": "3:4",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_medieval_ilha",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 2,
+  "input": {
+   "prompt": "Edit this image into a fairy tale MEDIEVAL KINGDOM village district and zoom the camera out. Show ONE single island tile that takes about 60 percent of the image width, centered, COMPLETELY visible with all four corners of the island inside the picture and nothing cut by the image edges. Keep the exact same glossy cartoon mobile city-builder art style, the same isometric camera angle and the exact same layout of roads with crosswalks. There are fourteen lots in the reference: keep EXACTLY the TWELVE lots of the middle as large EMPTY flat building lots (plain light concrete plazas, nothing on them) in the same arrangement; ONLY the single lot at the very top corner and the single lot at the very bottom corner become decorations: at the top a stone well with a wooden roof, and at the bottom a little knight training yard with straw targets. The tile edges get green hills, stone walls, flower bushes, banners and small wooden carts; the roads are cobblestone. All around the island, on every side and up to all four image edges, there is only a calm blue moat lake with gentle small waves, uniform and continuous, with no horizon, no sky line, no far objects and no other islands. Bright and cheerful. No buildings on the twelve lots. No bridges. No people, no cars, no text, no letters, no numbers, no logos, no flags, no UI.",
+   "image_urls": [
+    "https://d3u0tzju9qaucj.cloudfront.net/e5fad75c-993f-4fb8-b3a6-e491ac8a1ee2/01a215a9-5ba7-701c-a79b-4dbe5fa8a610/b55434ac-9ad7-419d-b899-59f4c92c3f70.png"
+   ],
+   "aspect_ratio": "3:4",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_robos_ilha",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 2,
+  "input": {
+   "prompt": "Edit this image into a funny futuristic ROBOT CITY district and zoom the camera out. Show ONE single island tile that takes about 60 percent of the image width, centered, COMPLETELY visible with all four corners of the island inside the picture and nothing cut by the image edges. Keep the exact same glossy cartoon mobile city-builder art style, the same isometric camera angle and the exact same layout of roads with crosswalks. There are fourteen lots in the reference: keep EXACTLY the TWELVE lots of the middle as large EMPTY flat building lots (plain light concrete plazas, nothing on them) in the same arrangement; ONLY the single lot at the very top corner and the single lot at the very bottom corner become decorations: at the top a giant gear fountain, and at the bottom a charging station plaza with small robot dogs. The tile is shiny metal plates with glowing cyan lines, small antennas, gears, pipes and solar panels at the edges; the roads have glowing cyan lane lines. All around the island, on every side and up to all four image edges, there is only a calm sea of glowing blue liquid with gentle small waves, uniform and continuous, with no horizon, no sky line, no far objects and no other islands. Bright and cheerful. No buildings on the twelve lots. No bridges. No people, no cars, no text, no letters, no numbers, no logos, no flags, no UI.",
+   "image_urls": [
+    "https://d3u0tzju9qaucj.cloudfront.net/e5fad75c-993f-4fb8-b3a6-e491ac8a1ee2/01a215a9-5ba7-701c-a79b-4dbe5fa8a610/b55434ac-9ad7-419d-b899-59f4c92c3f70.png"
+   ],
+   "aspect_ratio": "3:4",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_nuvens_ilha",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 2,
+  "input": {
+   "prompt": "Edit this image into a magical CLOUD KINGDOM in the sky district and zoom the camera out. Show ONE single island tile that takes about 60 percent of the image width, centered, COMPLETELY visible with all four corners of the island inside the picture and nothing cut by the image edges. Keep the exact same glossy cartoon mobile city-builder art style, the same isometric camera angle and the exact same layout of roads with crosswalks. There are fourteen lots in the reference: keep EXACTLY the TWELVE lots of the middle as large EMPTY flat building lots (plain light concrete plazas, nothing on them) in the same arrangement; ONLY the single lot at the very top corner and the single lot at the very bottom corner become decorations: at the top a rainbow fountain, and at the bottom a garden of giant dandelions. The tile is made of fluffy white clouds with golden fences, little rainbows, flowers and floating lanterns at the edges; the roads are light pastel stone. All around the island, on every side and up to all four image edges, there is only a soft pastel blue sky full of small fluffy clouds, uniform and continuous, with no horizon, no sky line, no far objects and no other islands. Bright and cheerful. No buildings on the twelve lots. No bridges. No people, no cars, no text, no letters, no numbers, no logos, no flags, no UI.",
+   "image_urls": [
+    "https://d3u0tzju9qaucj.cloudfront.net/e5fad75c-993f-4fb8-b3a6-e491ac8a1ee2/01a215a9-5ba7-701c-a79b-4dbe5fa8a610/b55434ac-9ad7-419d-b899-59f4c92c3f70.png"
+   ],
+   "aspect_ratio": "3:4",
+   "resolution": "2k"
+  }
+ }
+]

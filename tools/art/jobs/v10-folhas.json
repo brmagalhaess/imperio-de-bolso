@@ -1,0 +1,782 @@
+[
+ {
+  "id": "g10_tamaras_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a market STALL selling sweet dates with palm leaf roof and clay baskets. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_papiro_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a PAPYRUS SHOP with rolled scrolls, hieroglyph posters and reed plants. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_camelos_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a CAMEL RENTAL stable with cute camels, colorful saddles and a sand-colored tent. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_perfumaria_nilo_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a PERFUME SHOP with colorful glass bottles, lotus flowers and blue Egyptian columns. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_especiarias_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a SPICE MARKET with big mounds of colorful spices in baskets under striped awnings. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_barco_nilo_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a NILE BOAT TOUR dock with a little felucca sailboat with a white triangle sail. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_joias_farao_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a PHARAOH JEWELRY shop with golden collars, scarab gems and a turquoise and gold facade. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_templo_gatos_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a small CAT TEMPLE with golden cat statues, columns and cute cats sleeping on the steps. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_museu_mumias_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a funny MUMMY MUSEUM with sarcophagi at the door and a cartoon mummy statue waving. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_obelisco_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a tall GOLDEN OBELISK monument with hieroglyphs and a small plaza with torches. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_esfinge_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a GIANT SPHINX statue with a lion body and a pharaoh head, sandy stone. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_grande_piramide_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a GREAT PYRAMID with a shining golden capstone and a grand entrance with columns. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_ferraria_oeste_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a western BLACKSMITH shop with an anvil, horseshoes and a glowing forge. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_saloon_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a wooden western SALOON with swinging doors, a balcony and a big sign shape without letters. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_armazem_oeste_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a western GENERAL STORE with barrels, sacks of flour and a wooden porch. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_diligencia_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a STAGECOACH STATION with a red stagecoach and a wooden ticket booth. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_hotel_oeste_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a two-story wooden FRONTIER HOTEL with balconies and flower boxes. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_banco_oeste_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a brick western BANK with a big safe door and gold bags. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_rodeio_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a RODEO ARENA with wooden stands, a cute bull and flags. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_xerife_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a SHERIFF OFFICE with a big golden star badge on the roof and a wooden porch. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_trem_vapor_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a STEAM TRAIN STATION with a little red steam locomotive and a water tank. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_mina_ouro_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a GOLD MINE entrance in a rock hill with mine carts full of gold nuggets. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_rancho_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a big CATTLE RANCH house with a red barn, a windmill and cute cows. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_forte_oeste_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a big wooden CAVALRY FORT with log walls, watchtowers and flags. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_forno_aldeia_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a medieval VILLAGE BAKERY with a stone oven, bread loaves and a thatched roof. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_taverna_dragao_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a cozy medieval TAVERN with a timber frame, a dragon shaped sign without letters and barrels. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_ferreiro_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a medieval BLACKSMITH with swords, shields, an anvil and a glowing forge. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_moinho_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a medieval WINDMILL with big wooden sails and flour sacks. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_estabulo_real_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a ROYAL STABLE with white horses wearing colorful caparisons. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_feira_medieval_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a MEDIEVAL FAIR with striped tents, fruits and banners. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_alquimista_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: an ALCHEMIST SHOP with bubbling colorful potions, a crooked roof and a cauldron. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_arena_justas_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a JOUSTING ARENA with colorful stands, lances and a knight on a horse. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_torre_mago_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a tall WIZARD TOWER with a pointy blue roof with stars and a glowing crystal. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_catedral_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a grand gothic CATHEDRAL with stained glass windows and two towers. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_ninho_dragao_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a rocky DRAGON NEST with a cute green baby dragon and a pile of gold. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_castelo_real_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a majestic ROYAL CASTLE with tall towers, blue roofs, flags and a drawbridge. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_oficina_robos_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a ROBOT WORKSHOP with a mechanical arm, tools and a friendly little robot. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_posto_oleo_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a futuristic OIL STATION for robots with oil pumps and cans. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_baterias_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a BATTERY SHOP shaped like a giant glowing battery. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_parafusos_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a BOLT FACTORY with giant screws and nuts on the roof and conveyor belts. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_lava_robos_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a ROBOT WASH with spinning brushes, bubbles and a happy robot inside. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_escola_robos_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a ROBOT SCHOOL with a big screen, a bell tower antenna and little robots. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_arena_robos_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a ROBOT BATTLE ARENA dome with flashing lights and two toy robots. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_fabrica_androides_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: an ANDROID FACTORY with glass tubes holding shiny robots and blue lights. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_data_center_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a futuristic DATA CENTER with blinking server towers and cables. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_laboratorio_ia_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: an AI LAB with a giant glowing brain hologram on the roof. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_robo_gigante_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a GIANT friendly ROBOT statue standing on a platform with glowing eyes. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_cerebro_central_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a huge CENTRAL BRAIN tower with a glass dome holding a glowing cyber brain. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_balao_ar_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a HOT AIR BALLOON ride station with a colorful striped balloon. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_cafe_nuvem_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a cozy CLOUD CAFE with pastel umbrellas and cloud shaped cakes. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_fabrica_chuva_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a funny RAIN FACTORY with a little rain cloud on the roof and watering cans. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_ponte_arcoiris_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a RAINBOW BRIDGE gate with a big rainbow arch and golden posts. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_pegasos_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a PEGASUS STABLE with cute white winged horses and golden roofs. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_farol_estrelas_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a STAR LIGHTHOUSE with a glowing star at the top. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_spa_nuvem_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a relaxing CLOUD SPA with bubbling cloud pools and towels. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_fabrica_raios_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a LIGHTNING FACTORY with storm clouds and glowing yellow lightning bolts in jars. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_jardim_suspenso_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a FLOATING GARDEN with flowers, waterfalls and small floating islands. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_observatorio_ceu_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a SKY OBSERVATORY with a golden telescope dome and star charts. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_templo_sol_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a shining SUN TEMPLE with golden columns and a big smiling sun on top. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g10_palacio_nuvens_lv",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 1,
+  "input": {
+   "prompt": "Use the exact art style of the reference image (a row of five upgrade levels of one building: glossy cartoon mobile city-builder, saturated colors, chunky rounded shapes, soft outlines), the same isometric camera angle and the same square light-gray sidewalk base. Draw ONE horizontal row of FIVE separate versions of the SAME business: a magnificent CLOUD PALACE with white and gold towers, rainbows and angels wings decor. From left to right they are its upgrade levels 1 to 5: level 1 is a small humble starter version and each next level is clearly bigger, taller, richer and more detailed, level 5 is a spectacular luxurious landmark. Keep the same identity and main colors in all five so it is clearly the same business. All five stand on the same baseline, evenly spaced, with wide empty white space between them, none touching, each fully visible. Plain solid pure white background. No people, no cars, no text, no letters, no numbers, no logos, no sign boards with writing, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/0ab4d397-4192-4883-bc0b-ac847b78e15f.png"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  }
+ }
+]

@@ -1,0 +1,11 @@
+Thank you for reviewing Império de Bolso (Pocket Empire), an idle city-builder.
+
+No login is needed: the game creates a guest account automatically on first launch and needs an internet connection (our server: https://api-imperio.crowntech.com.br). Version 1.2.0 was rejected under 2.1: our Google AdMob consent setup was requesting the App Tracking Transparency prompt, which closed the app. In 1.2.1 the app no longer requests tracking at all (the AdMob IDFA message was removed for this app; ads are non-personalized on iOS), and we fixed upgrades reverting on advanced maps.
+
+How to test:
+1. Open the app: you start on "Ilha da Praia" with 100 coins. Tap the "Carrinho de Água" lot and tap "Comprar 100".
+2. Tap the coin bubble above the cart to collect. Tap "Melhorar" to upgrade (each 10/25/50/100 level is an evolution: profit x3 and +1 gem).
+3. Drag with one finger to move around the island and pinch to zoom. The arrows in the business panel switch to the previous/next business.
+4. Bottom bar: Construir (build), Ajudantes (helpers, can be upgraded to level 10), Loja (store), Mapa (map trail), Perfil (profile, achievements, invite friends).
+5. Store: "Coleta antecipada de 5 min" shows a rewarded ad (Google AdMob, up to 10 per 24 h). In-app purchases: gem packs, "Dobro de moedas", auto-collect, VIP Pass subscription (Store > "Passe VIP").
+6. The next map unlocks when every business of the current map reaches level 100.
