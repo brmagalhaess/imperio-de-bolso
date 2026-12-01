@@ -1,0 +1,15 @@
+[
+ {
+  "id": "g11_natal_teste_cidade",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 2,
+  "input": {
+   "prompt": "Edit this image: decorate this exact same island city for CHRISTMAS. Keep EVERYTHING in exactly the same place: the same island shape and size, the same position in the image, the same roads and crosswalks, the same twelve large EMPTY flat building lots (plain light concrete plazas, nothing on them) with the same positions and sizes, the same sea around it up to the image edges and the same isometric camera angle. Only add festive Christmas decorations: a light layer of white snow on the grass, on the tree tops and on the island edges, warm colorful string lights along the roads and on the trees, small decorated Christmas trees with red and gold ornaments, red bows, candy canes, gift boxes and a few cute snowmen on the grass between the roads, and a big decorated Christmas tree with a golden star in a plaza. Same glossy cartoon mobile city-builder art style, bright and cheerful. The lots stay EMPTY. No buildings on the lots, no people, no cars, no text, no letters, no numbers, no logos, no UI.",
+   "image_urls": [
+    "https://d3u0tzju9qaucj.cloudfront.net/e5fad75c-993f-4fb8-b3a6-e491ac8a1ee2/01a215dd-9c74-7821-a37c-e9471eeca207/c8fdd66f-8b88-43fe-ab41-92bd4d523dff.png"
+   ],
+   "aspect_ratio": "3:4",
+   "resolution": "2k"
+  }
+ }
+]

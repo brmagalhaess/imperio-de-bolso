@@ -342,3 +342,21 @@ em `POST /store/buy` → `200 { bought, turboUntil, state }` (soma tempo se já 
   ignorado). Repetir é seguro: o jogo grava os alvos no aparelho e reenvia ao reabrir.
 - `POST /businesses/upgrade` devolve também `gemsEarned` (1 diamante por evolução).
 - Mapas 21–25: `egito`, `oeste`, `medieval`, `robos`, `nuvens` (294 negócios no total).
+
+### 2026-12-01 — Eventos de datas comemorativas (ADR 0036)
+
+- `GET /player/state` traz `liveEvent`: `null` ou `{ id, theme, title, tagline, emoji, color,
+  effect, profitPercent, startsAt, endsAt, art: null | { baseUrl, maps: [mapa…] } }`. Com `art`,
+  o cenário do mapa fica em `<baseUrl>/<mapa>.jpg`. `profitPerCycle` já inclui o bônus.
+- `GET /live-event` → `{ active: false, serverTime }` ou o resumo acima + `{ active: true,
+  progress, tiers: [{ target, gems, completed, claimed }] ×3, serverTime }` (entra no evento na
+  primeira consulta).
+- `POST /live-event/claim` (`Idempotency-Key`) → `{ claimed, tier, gems, state }`; resgata a
+  próxima meta. Erros: `EVENT_NOT_ACTIVE`, `EVENT_ALREADY_CLAIMED`, `EVENT_GOAL_NOT_REACHED`.
+- Admin: `GET /api/admin/live-events` → `{ calendar: [{ theme, title, emoji, color, effect,
+  hasArt, profitPercent, suggestedStart, suggestedEnd, daysUntil, status: ativo|agendado|
+  atrasado|lembrete|futuro, eventId }], events: [{ id, theme, title, emoji, startsAt, endsAt,
+  profitPercent, state, players, claims }] }`; `POST /api/admin/live-events` `{ theme, startsAt,
+  endsAt, profitPercent? }` (início no passado = agora; `EVENT_THEME_UNKNOWN`,
+  `EVENT_DATES_INVALID`, `EVENT_OVERLAP`); `POST /api/admin/live-events/:id/end` → `{ id,
+  state: encerrado|cancelado }`.

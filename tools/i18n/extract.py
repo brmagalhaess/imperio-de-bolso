@@ -69,6 +69,11 @@ for name in ("missions.ts", "achievements.ts", "store.ts"):
     for m in re.finditer(r'"([A-ZÁÉÍÓÚÂÊÔÃÕÇ][^"]{2,90})"', src):
         add(m.group(1))
 
+# Eventos comemorativos (ADR 0036): nome e frase de cada tema vêm do servidor.
+seasonal = (back / "seasonal.ts").read_text()
+for m in re.finditer(r'(?:title|tagline):\s*"([^"]+)"', seasonal):
+    add(m.group(1))
+
 old: dict[str, dict] = {}
 if CSV_PATH.exists():
     with CSV_PATH.open(newline="", encoding="utf-8") as fh:
@@ -78,7 +83,7 @@ if CSV_PATH.exists():
 CSV_PATH.parent.mkdir(parents=True, exist_ok=True)
 missing = 0
 with CSV_PATH.open("w", newline="", encoding="utf-8") as fh:
-    w = csv.writer(fh)
+    w = csv.writer(fh, lineterminator="\n")
     w.writerow(["keys", "pt_BR", "en", "es"])
     for k in sorted(keys):
         row = old.get(k, {})

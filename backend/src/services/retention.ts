@@ -178,7 +178,7 @@ async function latestUnlocked(db: Reader, playerId: string): Promise<string> {
   return [...DISTRICTS].reverse().find((d) => withBusiness.has(d)) ?? "praia";
 }
 
-async function earnedBetween(db: Reader, playerId: string, start: Date, end: Date) {
+export async function earnedBetween(db: Reader, playerId: string, start: Date, end: Date) {
   const agg = await db.walletLedger.aggregate({
     where: {
       playerId,
@@ -195,7 +195,7 @@ async function earnedBetween(db: Reader, playerId: string, start: Date, end: Dat
  * Início da contagem do evento para o jogador: o começo do evento ou, se ele vendeu o império
  * durante o evento, a hora da venda (recomeça do zero, como no ranking).
  */
-async function eventCountFrom(db: Reader, playerId: string, start: Date, end: Date) {
+export async function eventCountFrom(db: Reader, playerId: string, start: Date, end: Date) {
   const p = await db.player.findUnique({
     where: { id: playerId },
     select: { lastPrestigeAt: true },

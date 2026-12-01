@@ -1,0 +1,28 @@
+[
+ {
+  "id": "g11_natal_porto",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 3,
+  "input": {
+   "prompt": "Edit this image: decorate this exact same island city for CHRISTMAS. Keep EVERYTHING in exactly the same place: the same island shape and size, the same position in the image, the same roads and paths, the same 12 large EMPTY flat building lots (plain flat plazas, nothing on them) with the same positions, sizes and colors, the same surroundings around the island up to the image edges and the same isometric camera angle. Only add festive Christmas decorations OUTSIDE the lots: a light layer of white snow on the grass, on the tree tops and on the island edges, warm colorful string lights along the roads and on the trees, small decorated Christmas trees with red and gold ornaments, red bows, candy canes, gift boxes and a few cute snowmen at the island edges, and one big decorated Christmas tree with a golden star at the island edge. Same glossy cartoon mobile city-builder art style, bright and cheerful. The lots stay completely EMPTY and flat: nothing on them, no trees, no gifts, no snowmen on the lots. No buildings, no people, no cars, no text, no letters, no numbers, no logos, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/a3edf559-8309-4e82-adeb-8a56c8058ff2.png"
+   ],
+   "aspect_ratio": "1:1",
+   "resolution": "2k"
+  }
+ },
+ {
+  "id": "g11_natal_marte",
+  "model": "xai/grok-imagine-image-2.0",
+  "variations": 3,
+  "input": {
+   "prompt": "Edit this image: decorate this exact same island city for CHRISTMAS. Keep EVERYTHING in exactly the same place: the same island shape and size, the same position in the image, the same roads and paths, the same 12 large EMPTY flat building lots (plain flat plazas, nothing on them) with the same positions, sizes and colors, the same surroundings around the island up to the image edges and the same isometric camera angle. Only add festive Christmas decorations OUTSIDE the lots: a light layer of white snow on the grass, on the tree tops and on the island edges, warm colorful string lights along the roads and on the trees, small decorated Christmas trees with red and gold ornaments, red bows, candy canes, gift boxes and a few cute snowmen at the island edges, and one big decorated Christmas tree with a golden star at the island edge. Same glossy cartoon mobile city-builder art style, bright and cheerful. The lots stay completely EMPTY and flat: nothing on them, no trees, no gifts, no snowmen on the lots. No buildings, no people, no cars, no text, no letters, no numbers, no logos, no UI.",
+   "image_urls": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_3K1fiQrCKiDtJHQdFQZHUVpPtcq/60358d3e-267a-4e19-90ce-dbabebea55f8.png"
+   ],
+   "aspect_ratio": "1:1",
+   "resolution": "2k"
+  }
+ }
+]

@@ -3,6 +3,8 @@ extends Node2D
 
 const Layout := preload("res://scripts/layout.gd")
 const DistrictView := preload("res://scripts/district_view.gd")
+const EventEffects := preload("res://scripts/event_effects.gd")
+const RemoteArt := preload("res://scripts/remote_art.gd")
 
 ## Só o mapa aberto fica montado (20 mapas com cenário em alta resolução não cabem juntos na
 ## memória de um celular — ADR 0034). id → DistrictView
@@ -15,6 +17,10 @@ var current := ""
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color("017272"))
+	# Efeito do evento comemorativo: sobre o mapa, embaixo da interface (ADR 0036).
+	var effects := EventEffects.new()
+	$UI.add_child(effects)
+	$UI.move_child(effects, 0)
 	_show_district("praia")
 
 	hud.business_requested.connect(_on_business_requested)
@@ -62,6 +68,7 @@ func _show_district(id: String) -> void:
 		if d != id:
 			districts[d].queue_free()
 			districts.erase(d)
+			RemoteArt.forget_all()  # cenário enfeitado do mapa anterior sai da memória
 	if not districts.has(id):
 		var view := DistrictView.new(id)
 		view.lot_selected.connect(hud.show_business)

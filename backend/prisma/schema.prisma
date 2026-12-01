@@ -89,6 +89,7 @@ model Player {
   reportsReceived PlayerReport[] @relation("reported")
   weeklyRewards  PlayerWeeklyReward[]
   seasons        PlayerSeason[]
+  liveEvents     PlayerLiveEvent[]
 
   @@index([invitedBy])
   @@map("players")
@@ -339,6 +340,37 @@ model PlayerEvent {
 
   @@id([playerId, eventId])
   @@map("player_events")
+}
+
+/// Evento de data comemorativa (ADR 0036): ligado pelo titular no painel admin.
+model LiveEvent {
+  id            String   @id
+  theme         String
+  startsAt      DateTime @map("starts_at") @db.Timestamptz(3)
+  endsAt        DateTime @map("ends_at") @db.Timestamptz(3)
+  profitPercent Int      @default(50) @map("profit_percent")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  players PlayerLiveEvent[]
+
+  @@index([startsAt, endsAt])
+  @@map("live_events")
+}
+
+/// Participação no evento comemorativo: renda por hora ao entrar (base das metas) e metas resgatadas.
+model PlayerLiveEvent {
+  playerId      String   @map("player_id") @db.Uuid
+  eventId       String   @map("event_id")
+  incomePerHour BigInt   @map("income_per_hour")
+  claimed       Int      @default(0)
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  player Player    @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  event  LiveEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, eventId])
+  @@index([eventId])
+  @@map("player_live_events")
 }
 
 /// Conta vinculada (ADR 0015): "Entrar com Google/Apple" para recuperar o progresso em outro

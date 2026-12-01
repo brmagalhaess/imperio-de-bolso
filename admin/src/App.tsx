@@ -21,6 +21,7 @@ import {
   StoresSection,
   RevenueView,
 } from "./insights";
+import { CalendarView, EventReminder, pending, useCalendar } from "./calendar";
 import { EconomyView } from "./economy";
 import {
   ago,
@@ -135,11 +136,13 @@ type Tab =
   | "progress"
   | "moderation"
   | "players"
-  | "events";
+  | "events"
+  | "calendar";
 const TABS: [Tab, string, string][] = [
   ["overview", "📊", "Visão geral"],
   ["revenue", "💰", "Receita"],
   ["players", "👥", "Jogadores"],
+  ["calendar", "🎉", "Datas e eventos"],
   ["economy", "🪙", "Economia"],
   ["ranking", "🏆", "Ranking"],
   ["progress", "⭐", "Progresso"],
@@ -162,7 +165,9 @@ export function App() {
     setTab("players");
   }, []);
 
+  const calendar = useCalendar(logout);
   if (!token) return <Login onLogin={(t) => setTokenState(t)} />;
+  const toDo = pending(calendar.data).length;
 
   const props: ViewProps = {
     onError: setError,
@@ -190,6 +195,9 @@ export function App() {
               }}
             >
               <span aria-hidden>{icon}</span> {label}
+              {t === "calendar" && toDo > 0 && (
+                <b className="nav-badge">{toDo}</b>
+              )}
             </button>
           ))}
         </nav>
@@ -202,6 +210,15 @@ export function App() {
           <h1>{TABS.find(([t]) => t === tab)?.[2]}</h1>
         </header>
         {error && <p className="error">{error}</p>}
+        {tab !== "calendar" && (
+          <EventReminder
+            data={calendar.data}
+            onOpen={() => {
+              setTab("calendar");
+              setPlayer(null);
+            }}
+          />
+        )}
         {tab === "overview" && <OverviewView {...props} />}
         {tab === "revenue" && <RevenueView {...props} />}
         {tab === "economy" && <EconomyView {...props} />}
@@ -215,6 +232,9 @@ export function App() {
             <PlayersView {...props} />
           ))}
         {tab === "events" && <EventsView {...props} />}
+        {tab === "calendar" && (
+          <CalendarView {...props} onChanged={calendar.refresh} />
+        )}
       </main>
     </div>
   );

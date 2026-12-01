@@ -1,3 +1,4 @@
+import { claimLiveEvent, getLiveEvent } from "../services/live-events.js";
 import type { Prisma } from "../generated/prisma/client.js";
 import type { GooglePlayApi } from "../lib/google-play.js";
 import { STORE_URLS, type StoreVersions } from "../services/store-versions.js";
@@ -439,6 +440,15 @@ export async function v1Routes(app: FastifyInstance, deps: V1Deps): Promise<void
 
   app.post("/event/claim", { preHandler: authenticate }, async (request, reply) =>
     command(request, reply, "event.claim", (at) => claimEvent(at)),
+  );
+
+  // Evento de data comemorativa (ADR 0036): metas e prêmios; ligado pelo painel admin.
+  app.get("/live-event", { preHandler: authenticate }, async (request) =>
+    getLiveEvent(db, playerIdOf(request), now()),
+  );
+
+  app.post("/live-event/claim", { preHandler: authenticate }, async (request, reply) =>
+    command(request, reply, "live-event.claim", (at) => claimLiveEvent(at)),
   );
 
   app.post("/analytics/events", { preHandler: authenticate }, async (request, reply) => {

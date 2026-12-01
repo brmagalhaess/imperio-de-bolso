@@ -139,6 +139,23 @@ func _ready() -> void:
 		print("PASSO comprou ", GameState.business("agua").get("owned"))
 		get_tree().quit()
 		return
+	if mode == "festa":
+		# Evento comemorativo (ADR 0036): cenário enfeitado baixado do site, efeito e menu.
+		var out := OS.get_environment("CAPTURE_DIR")
+		await _wait(3.0)
+		hud._modal.close()
+		GameState._presence_timer.stop()
+		for id in OS.get_environment("MAPS").split(",", false):
+			main._show_district(id)
+			await _wait(4.0)  # download da arte
+			hud._modal.close()
+			get_viewport().get_texture().get_image().save_png(out.path_join("festa_%s.png" % id))
+			print("PASSO ", id)
+		hud.open_live_event_menu()
+		await _wait(2.5)
+		get_viewport().get_texture().get_image().save_png(out.path_join("festa_menu.png"))
+		get_tree().quit()
+		return
 	if mode == "mapas20":
 		# Conferência dos 20 mapas (ADR 0034): cada mapa todo construído (só na tela), no topo e
 		# rolado até as ilhas; níveis variados para ver as 5 evoluções.

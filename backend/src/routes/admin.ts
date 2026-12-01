@@ -1,3 +1,4 @@
+import { adminCalendar, createLiveEvent, endLiveEvent } from "../services/live-events.js";
 import { seasonAt } from "../economy/seasons.js";
 import { challengeWeek } from "../services/missions.js";
 import type { Prisma } from "../generated/prisma/client.js";
@@ -323,6 +324,35 @@ export async function adminRoutes(app: FastifyInstance, deps: AdminDeps): Promis
       },
       gemsDaily,
     };
+  });
+
+  // --- Eventos comemorativos (ADR 0036): calendário com lembretes, agendar e encerrar ---
+  app.get("/live-events", async () => adminCalendar(db, now()));
+
+  app.post("/live-events", async (request) => {
+    const body = z
+      .object({
+        theme: z.string().min(1).max(40),
+        startsAt: z.coerce.date(),
+        endsAt: z.coerce.date(),
+        profitPercent: z.number().int().min(0).max(200).optional(),
+      })
+      .parse(request.body);
+    const ev = await createLiveEvent(db, body, now());
+    await track(db, null, "admin_live_event_created", { id: ev.id });
+    return {
+      id: ev.id,
+      startsAt: ev.startsAt.toISOString(),
+      endsAt: ev.endsAt.toISOString(),
+      profitPercent: ev.profitPercent,
+    };
+  });
+
+  app.post("/live-events/:id/end", async (request) => {
+    const { id } = z.object({ id: z.string().min(1).max(80) }).parse(request.params);
+    const r = await endLiveEvent(db, id, now());
+    await track(db, null, "admin_live_event_ended", { id, state: r.state });
+    return r;
   });
 
   // --- Ranking: top da semana, tamanho das ligas e prêmios do pódio ---

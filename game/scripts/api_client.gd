@@ -250,6 +250,15 @@ func claim_event() -> Dictionary:
 	return await _command("/event/claim", {})
 
 
+## Evento de data comemorativa (ADR 0036): metas, progresso e prêmios.
+func live_event() -> Dictionary:
+	return await _authed(HTTPClient.METHOD_GET, "/live-event", null, "")
+
+
+func claim_live_event() -> Dictionary:
+	return await _command("/live-event/claim", {})
+
+
 func weekly_rewards() -> Dictionary:
 	return await _authed(HTTPClient.METHOD_GET, "/rewards/weekly", null, "")
 

@@ -65,6 +65,8 @@ var _missions_button: Control
 var _ranking_button: Control
 var _daily_button: Control
 var _event_button: Control
+## Evento de data comemorativa (ADR 0036): botão com a cor do tema.
+var _live_button: Control
 ## Coluna direita dos pacotes promocionais (ADR 0024): no máximo 5 ícones.
 var _offer_col: VBoxContainer
 var _offers_box: VBoxContainer
@@ -143,6 +145,7 @@ func _ready() -> void:
 	GameState.connection_changed.connect(func(online): _offline_pill.visible = not online)
 	GameState.daily_changed.connect(_sync_side)
 	GameState.event_changed.connect(_sync_side)
+	GameState.live_event_changed.connect(_sync_side)
 	GameState.missions_changed.connect(_sync_side)
 
 
@@ -1514,6 +1517,53 @@ func open_event_menu() -> void:
 	_modal.refresh_store_cards()
 
 
+## Evento de data comemorativa (ADR 0036): lucro extra em todos os mapas e 3 metas com diamantes.
+func open_live_event_menu() -> void:
+	close_sheet()
+	_helper_cards.clear()
+	_reward_cards.clear()
+	_reward_kind = "live_event"
+	var ev := GameState.live_event()
+	GameState.track("screen_view", {"screen": "evento_comemorativo", "event": str(ev.get("id", ""))})
+	_modal.open("%s %s" % [str(ev.get("emoji", "")), tr(str(ev.get("title", "Evento")))])
+	if ev.is_empty():
+		_modal.add_message(null, "", tr("Nenhuma festa agora. Fique de olho nas datas especiais!"))
+		return
+	var ends := _iso_seconds(str(ev.endsAt)) - GameState.server_now()
+	_modal.add_message(Layout.texture("icon_map"), tr("Lucro +%d%% em todos os mapas") % int(ev.get("profitPercent", 0)),
+			"%s\n%s" % [tr(str(ev.get("tagline", ""))), tr("Termina em %s.") % Fmt.duration(maxf(ends, 0.0))])
+	var labels := [tr("Meta 1"), tr("Meta 2"), tr("Meta 3")]
+	for i in 3:
+		_modal.add_store_card(func():
+			var tiers: Array = GameState.live_detail.get("tiers", [])
+			if i >= tiers.size():
+				return {"title": labels[i], "icon": _gem_tex, "subtitle": tr("Carregando…"),
+						"button": "…", "color": Style.TEAL_LIGHT, "edge": Style.TEAL_DARK, "enabled": false}
+			var t: Dictionary = tiers[i]
+			var progress := str(GameState.live_detail.get("progress", "0"))
+			var claimed: bool = t.get("claimed", false)
+			var done: bool = t.get("completed", false)
+			var previous_ok: bool = i == 0 or tiers[i - 1].get("claimed", false)
+			return {
+				"title": tr("%s: fature %s") % [labels[i], Fmt.coins(str(t.target))], "icon": _gem_tex,
+				"subtitle": tr("%s de %s · prêmio +%d diamantes") % [Fmt.coins(progress if not done else str(t.target)),
+						Fmt.coins(str(t.target)), int(t.get("gems", 0))],
+				"button": tr("Resgatado") if claimed else tr("Resgatar"),
+				"color": Style.TEAL_LIGHT if claimed else Style.ORANGE,
+				"edge": Style.TEAL_DARK if claimed else Style.ORANGE_DARK,
+				"enabled": done and not claimed and previous_ok,
+			}, func():
+				var gems := int(GameState.live_detail.get("tiers", [])[i].get("gems", 0))
+				if await GameState.claim_live_event():
+					show_toast(tr("+%d diamantes!") % gems)
+				_modal.refresh_store_cards()
+				await GameState.refresh_live_event()
+				_modal.refresh_store_cards())
+	_modal.refit()
+	await GameState.refresh_live_event()
+	_modal.refresh_store_cards()
+
+
 func _open_rewards(kind: String) -> void:
 	close_sheet()
 	_helper_cards.clear()
@@ -1589,6 +1639,9 @@ func _build_side_buttons() -> void:
 	_event_button = _side_button(col, GlyphButton.Glyph.STAR, Style.RED, Style.RED_DARK,
 			tr("Evento"), open_event_menu)
 	_set_side_visible(_event_button, false)
+	_live_button = _side_button(col, GlyphButton.Glyph.STAR, Color("d23c3c"), Color("8f1f1f"),
+			tr("Festa"), open_live_event_menu)
+	_set_side_visible(_live_button, false)
 
 
 func _side_button(parent: Control, glyph: int, color: Color, edge: Color, text_value: String,
@@ -1742,6 +1795,16 @@ func _sync_side() -> void:
 		var ev := GameState.weekend
 		_set_side_visible(_event_button, ev.get("active", false))
 		_event_button.badge = 1 if ev.get("completed", false) and not ev.get("claimed", true) else 0
+	if _live_button:
+		var live := GameState.live_event()
+		_set_side_visible(_live_button, not live.is_empty())
+		if not live.is_empty():
+			var c := Color(str(live.get("color", "#d23c3c")))
+			_live_button.color = c
+			_live_button.edge = c.darkened(0.35)
+			_live_button.queue_redraw()
+			(_live_button.get_meta("label") as Label).text = tr(str(live.get("title", "Festa")))
+		_live_button.badge = GameState.live_claimable()
 	if _missions_button:
 		var chest: Dictionary = GameState.missions.get("chest", {})
 		var chest_ready := 1 if chest.get("available", false) and not chest.get("claimed", true) else 0

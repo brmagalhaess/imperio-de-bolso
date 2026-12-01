@@ -1074,3 +1074,155 @@ tr.selected td:first-child {
 .hero-kpi small {
   line-height: 1.35;
 }
+
+/* --- Datas e eventos (ADR 0036) --- */
+.nav-badge {
+  margin-left: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--red);
+  color: #fff;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+
+nav button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.reminder {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 8px 0 16px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #fff5e0;
+  border: 1px solid #ffd28a;
+  box-shadow: var(--shadow);
+}
+
+.reminder.late {
+  background: #ffecec;
+  border-color: #f3a6a6;
+}
+
+.reminder > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.reminder small {
+  color: var(--ink-soft);
+}
+
+.reminder-icon,
+.live-emoji {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.badge.warn {
+  background: #fff5e0;
+  border-color: #ffd28a;
+  color: #9a5b00;
+}
+
+.calendar {
+  display: grid;
+  gap: 8px;
+}
+
+.cal-row {
+  display: grid;
+  grid-template-columns: 40px 1fr auto auto;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--teal);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.cal-row.futuro {
+  opacity: 0.8;
+}
+
+.cal-row.atrasado {
+  background: #fff6f6;
+}
+
+.cal-row.lembrete {
+  background: #fffaf0;
+}
+
+.cal-main {
+  min-width: 0;
+}
+
+.activate {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.activate label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.activate input[type="number"] {
+  width: 70px;
+}
+
+.activate .pct {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.live-list {
+  display: grid;
+  gap: 8px;
+}
+
+.live-card {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid #7ed39a;
+  background: #f0fbf4;
+}
+
+.live-card.agendado {
+  border-color: var(--line);
+  background: #fff;
+}
+
+@media (max-width: 700px) {
+  .cal-row {
+    grid-template-columns: 34px 1fr;
+  }
+  .reminder {
+    flex-wrap: wrap;
+  }
+}

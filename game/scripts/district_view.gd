@@ -11,6 +11,7 @@ const FloatingText := preload("res://scripts/floating_text.gd")
 const Fmt := preload("res://scripts/fmt.gd")
 const LayoutV9 := preload("res://scripts/layout_v9.gd")
 const StreetAgent := preload("res://scripts/street_agent.gd")
+const RemoteArt := preload("res://scripts/remote_art.gd")
 
 ## Quanto o dedo pode escorregar entre tocar e soltar e ainda contar como toque (pixels da
 ## resolução base 720×1280; dedos reais se mexem bem mais que o mouse).
@@ -62,6 +63,12 @@ const V9_START_ZOOM := 0.8
 const V9_CARS := 5
 
 
+## Cenário (ilha única): a arte original ou a enfeitada do evento comemorativo (ADR 0036).
+var _bg: Sprite2D
+var _bg_original: Texture2D
+var _bg_url := ""
+
+
 func _ready_v9() -> void:
 	# O cenário inteiro é o mundo: ilha completa com o entorno pintado até as bordas. A câmera
 	# nunca sai da arte, então não existe "quadrado" nem pedaço faltando.
@@ -71,6 +78,10 @@ func _ready_v9() -> void:
 	bg.centered = false
 	bg.scale = world / bg.texture.get_size()
 	add_child(bg)
+	_bg = bg
+	_bg_original = bg.texture
+	GameState.live_event_changed.connect(_apply_event_art)
+	_apply_event_art()
 
 	_sorted = Node2D.new()
 	_sorted.y_sort_enabled = true
@@ -119,6 +130,34 @@ func _ready_v9() -> void:
 	GameState.collected.connect(_on_collected)
 	GameState.evolved.connect(_on_evolved)
 	_sync()
+
+
+## Evento com arte para este mapa: troca o cenário pela versão enfeitada (baixada do site; a
+## original volta quando o evento acaba ou se o download falhar).
+func _apply_event_art() -> void:
+	if _bg == null:
+		return
+	var ev := GameState.live_event()
+	var art: Variant = ev.get("art")
+	var url := ""
+	if art is Dictionary and district in art.get("maps", []):
+		url = "%s/%s.jpg" % [str(art.baseUrl), district]
+	if url == _bg_url:
+		return
+	_bg_url = url
+	if url == "":
+		_set_bg(_bg_original)
+		return
+	var tex := await RemoteArt.fetch(self, url)
+	if tex and url == _bg_url and is_instance_valid(_bg):
+		_set_bg(tex)
+
+
+func _set_bg(tex: Texture2D) -> void:
+	if tex == null or _bg.texture == tex:
+		return
+	_bg.texture = tex
+	_bg.scale = (_v9.size as Vector2) / tex.get_size()
 
 
 ## Menor zoom em que a tela ainda cabe inteira dentro da arte (ilha única).

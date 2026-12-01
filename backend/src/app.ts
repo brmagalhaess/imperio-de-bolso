@@ -1,3 +1,4 @@
+import { setEventSiteUrl } from "./services/live-boost.js";
 import fastifyHelmet from "@fastify/helmet";
 import { setFeatures } from "./lib/features.js";
 import fastifyJwt from "@fastify/jwt";
@@ -158,6 +159,7 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
     { prefix: "/api/v1" },
   );
 
+  setEventSiteUrl(deps.config.SITE_URL);
   const adminToken = deps.config.ADMIN_TOKEN;
   if (adminToken) {
     await app.register(

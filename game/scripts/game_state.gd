@@ -24,6 +24,8 @@ signal catalog_changed
 ## Calendário de 7 dias / evento de fim de semana atualizados (ADR 0014).
 signal daily_changed
 signal event_changed
+## Evento de data comemorativa ligou, desligou ou mudou de metas (ADR 0036).
+signal live_event_changed
 signal empire_sold(gained: int)
 ## ADR 0035: um negócio evoluiu (arte nova, lucro ×3, +1 estrela) / um mapa novo foi liberado.
 signal evolved(slug: String, evolution: int)
@@ -116,6 +118,9 @@ var daily: Dictionary = {}
 ## Prêmios do pódio da semana esperando resgate ([{week, kind, rank, league, gems}]).
 var podium: Array = []
 var weekend: Dictionary = {}
+## Metas do evento comemorativo (GET /live-event); o resumo vem em state.liveEvent.
+var live_detail: Dictionary = {}
+var _live_event_id := ""
 var loaded := false
 var busy := false
 var online := true
@@ -606,6 +611,48 @@ func refresh_event() -> void:
 	if res.ok:
 		weekend = res.data
 		event_changed.emit()
+
+
+## Evento de data comemorativa ativo (resumo do estado) ou {} se não há.
+func live_event() -> Dictionary:
+	var ev: Variant = state.get("liveEvent")
+	return ev if ev is Dictionary else {}
+
+
+func refresh_live_event() -> void:
+	if live_event().is_empty():
+		live_detail = {}
+		live_event_changed.emit()
+		return
+	var res := await Api.live_event()
+	if res.ok:
+		live_detail = res.data
+		live_event_changed.emit()
+
+
+## Metas cumpridas e ainda não resgatadas (selo do botão).
+func live_claimable() -> int:
+	var n := 0
+	for t in live_detail.get("tiers", []):
+		if t.get("completed", false) and not t.get("claimed", true):
+			n += 1
+	return n
+
+
+func claim_live_event() -> bool:
+	var tiers: Array = live_detail.get("tiers", [])
+	var ok := await _optimistic(Api.claim_live_event, func() -> bool:
+		for t in tiers:
+			if t.get("claimed", false):
+				continue
+			if not t.get("completed", false):
+				return false
+			t["claimed"] = true
+			_add_gems(int(t.get("gems", 0)))
+			return true
+		return false, "reward")
+	live_event_changed.emit()
+	return ok
 
 
 func claim_event() -> bool:
@@ -1355,6 +1402,13 @@ func _apply_state(new_state: Dictionary) -> void:
 	_received_at_ms = Time.get_ticks_msec()
 	_live_shown.clear()  # ciclos ao vivo recomeçam da resposta nova (pagos ou pendentes nela)
 	state_changed.emit()
+	var live_id := str(live_event().get("id", ""))
+	if live_id != _live_event_id:
+		_live_event_id = live_id
+		live_detail = {}
+		live_event_changed.emit()
+		if live_id != "":
+			refresh_live_event()
 
 
 ## Estado pedido em segundo plano: só vale se nada mudou no toque desde o pedido e não há

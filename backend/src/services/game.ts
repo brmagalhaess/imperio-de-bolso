@@ -16,6 +16,7 @@ import {
 import { bonusPercent } from "../economy/prestige.js";
 import { nextUpgradeCost, profitPerCycle } from "../economy/formulas.js";
 import { EVENT_PROFIT_PERCENT, weekendEvent } from "../economy/events.js";
+import { activeLiveEvent, liveEventForState, type LiveEventSummary } from "./live-boost.js";
 import { OFFLINE_CAP_MS, settle } from "../economy/offline.js";
 import {
   DOUBLE_FACTOR,
@@ -124,6 +125,8 @@ export interface PlayerStateView {
   wallet: { coins: string; gems: string };
   businesses: BusinessView[];
   districts: DistrictView[];
+  /** Evento de data comemorativa ativo (ADR 0036) ou null. */
+  liveEvent: LiveEventSummary | null;
   serverTime: string;
 }
 
@@ -152,30 +155,38 @@ export async function speedContext(db: Reader, playerId: string, now: Date): Pro
 
 const NO_SPEED: SpeedContext = { vipUntil: null, turboUntil: null };
 
-/** Mapa do evento de fim de semana deste jogador agora (quem já entrou no evento), ou null. */
-export async function eventDistrict(
-  db: Reader,
-  playerId: string,
-  now: Date,
-): Promise<string | null> {
-  const ev = weekendEvent(now);
-  if (!ev) return null;
-  const row = await db.playerEvent.findUnique({
-    where: { playerId_eventId: { playerId, eventId: ev.id } },
-  });
-  return row?.district ?? null;
+/**
+ * Bônus de evento deste jogador agora: mapa do fim de semana (lucro 2×, quem já entrou no
+ * evento) e o evento comemorativo ativo (ADR 0036: +profitPercent em todos os mapas).
+ */
+export interface EventBoost {
+  district: string | null;
+  percent: number;
 }
 
-/** Lucro por ciclo agora: fórmula + prestígio + evento (lucro 2× no mapa do evento). */
+export async function eventDistrict(db: Reader, playerId: string, now: Date): Promise<EventBoost> {
+  const ev = weekendEvent(now);
+  const [row, live] = await Promise.all([
+    ev
+      ? db.playerEvent.findUnique({ where: { playerId_eventId: { playerId, eventId: ev.id } } })
+      : null,
+    activeLiveEvent(db, now),
+  ]);
+  return { district: row?.district ?? null, percent: live?.profitPercent ?? 0 };
+}
+
+/** Lucro por ciclo agora: fórmula + prestígio + eventos (fim de semana e data comemorativa). */
 export function profitNow(
   def: BusinessDefinition,
   level: number,
   stars: number,
-  evDistrict: string | null,
+  boost: EventBoost | null,
   helper?: HelperSubject,
 ): bigint {
-  const p = withHelper(profitPerCycle(def, level, stars), helper);
-  return evDistrict === def.district ? (p * BigInt(100 + EVENT_PROFIT_PERCENT)) / 100n : p;
+  let p = withHelper(profitPerCycle(def, level, stars), helper);
+  if (boost?.district === def.district) p = (p * BigInt(100 + EVENT_PROFIT_PERCENT)) / 100n;
+  if (boost?.percent) p = (p * BigInt(100 + boost.percent)) / 100n;
+  return p;
 }
 
 /** Multiplicador do Dobro de moedas (ADR 0025) para uma coleta no instante `at`. */
@@ -274,7 +285,7 @@ function toBusinessView(
   now: Date,
   stars = 0,
   ctx: SpeedContext = NO_SPEED,
-  evDistrict: string | null = null,
+  evDistrict: EventBoost | null = null,
 ): BusinessView {
   const level = pb?.level ?? 1;
   const status = cycleStatus(pb, def.cycleSeconds, now, ctx);
@@ -393,6 +404,7 @@ export async function getPlayerState(
     wallet: { coins: player.wallet.coins.toString(), gems: player.wallet.gems.toString() },
     businesses,
     districts: districtViews(progress.maps),
+    liveEvent: await liveEventForState(db, now),
     serverTime: now.toISOString(),
   };
 }
