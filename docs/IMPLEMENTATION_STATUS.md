@@ -2,6 +2,11 @@
 
 Também cumpre o papel de `docs/STATUS.md` citado no adendo do prompt mestre.
 
+## 2026-12-01 — 1.3.0 aprovada nas duas lojas
+
+- iOS 1.3.0 (build 22) e Android 1.3.0 (código 13) no ar. Versão mínima no servidor: 1.3.0 nas
+  duas plataformas (padrões em `infrastructure/docker-compose.prod.yml`).
+
 ## 2026-12-01 — Eventos de datas comemorativas (ADR 0036) e versão 1.3.0
 
 - **Servidor:** catálogo de 10 temas (`economy/seasonal.ts`) com janelas sugeridas por ano;
