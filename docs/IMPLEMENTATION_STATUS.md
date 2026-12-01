@@ -16,7 +16,10 @@ Também cumpre o papel de `docs/STATUS.md` citado no adendo do prompt mestre.
   fogos, confete…) e cenário enfeitado baixado do site (`/eventos/<tema>/<mapa>.jpg`, guardado
   em `user://arte/`). Textos em pt/en/es.
 - **Arte do Natal:** 25 mapas gerados como edição da ilha original (3 variações por mapa, escolha
-  automática que mantém os lotes no lugar). Ano Novo usa a mesma arte com fogos.
+  automática que mantém os lotes no lugar), ~US$ 6 do teto de US$ 40; no ar em
+  `https://imperio.crowntech.com.br/eventos/natal/<mapa>.jpg`. Ano Novo usa a mesma arte com fogos.
+- **Publicação:** servidor, painel e site no ar; nenhum evento ligado (o titular liga no painel).
+  iOS 1.3.0 (build 22) em "Aguardando revisão"; Android 1.3.0 (código 13) enviado para revisão.
 - Testes: Vitest 191/191 (novo `live-events.test.ts`); Godot 168 unitários e 214 com a API;
   captura real do jogo com o Natal ligado (cenário baixado, botão e menu).
 
