@@ -10,8 +10,11 @@ Também cumpre o papel de `docs/STATUS.md` citado no adendo do prompt mestre.
 - iPhone: GDExtension própria `ImperioNotify` (godot-cpp 4.5); Android: `ImperioAndroid` com
   `AlarmManager` e `POST_NOTIFICATIONS`. Os dois compilam; o AAB 1.3.1 traz o receptor e a
   permissão; o build de desenvolvimento do iPhone embute o `ImperioNotify.framework`.
-- Testes: Godot 176 unitários (8 novos do plano de lembretes). Teste no aparelho pendente
-  (build de desenvolvimento instalado no iPhone com aviso de teste 30 s após sair).
+- Testes: Godot 176 unitários (8 novos do plano de lembretes). Testado pelo titular no iPhone
+  (aviso de teste chegou 30 s após sair).
+- Enviado para revisão: Android 1.3.1 (código 14, produção + teste interno) e iOS 1.3.1
+  (build 23). Novidades em `tools/apple/store_texts.json`; notas `tools/apple/review_notes_1.3.1.txt`.
+  Sem mudança no servidor. Próximo: após aprovação, subir a versão mínima se desejado.
 
 ## 2026-12-01 — 1.3.0 aprovada nas duas lojas
 
