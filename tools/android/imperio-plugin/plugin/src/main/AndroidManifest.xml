@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Lembretes locais (ADR 0037): pedido ao jogador no Android 13+. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <application>
         <meta-data
             android:name="org.godotengine.plugin.v2.ImperioAndroid"
             android:value="br.com.crowntech.imperio.ImperioAndroid" />
+        <receiver
+            android:name="br.com.crowntech.imperio.ReminderReceiver"
+            android:exported="false" />
     </application>
 </manifest>

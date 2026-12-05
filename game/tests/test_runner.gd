@@ -37,6 +37,56 @@ func check(cond: bool, label: String) -> void:
 		printerr("  FALHOU  ", label)
 
 
+## Lembretes no celular (ADR 0037): o que avisar e quando, sem madrugada nem avisos colados.
+func _reminder_tests() -> bool:
+	var saved_state: Dictionary = GameState.state
+	var saved_loaded: bool = GameState.loaded
+	var saved_daily: Dictionary = GameState.daily
+	GameState.state = {
+		"player": {"tutorialCompleted": true},
+		"businesses": [
+			{"owned": true, "automatic": true, "helper": {"offlineHours": 3.0}},
+			{"owned": true, "automatic": true, "helper": {"offlineHours": 5.0}},
+			{"owned": false, "automatic": false},
+		],
+		"liveEvent": {"title": "Natal", "emoji": "🎄", "profitPercent": 50,
+				"endsAt": Time.get_datetime_string_from_unix_time(int(Time.get_unix_time_from_system()) + 10 * 86400)},
+		"serverTime": Time.get_datetime_string_from_unix_time(int(Time.get_unix_time_from_system())),
+	}
+	GameState.loaded = true
+	GameState.daily = {"claimedToday": true}
+	var p: Array = Reminders.plan()
+	var ids := p.map(func(r): return int(r.id))
+	check(ids.has(1) and ids.has(2) and ids.has(3) and ids.has(4) and ids.has(5) and ids.has(6),
+			"lembretes: cofre, prêmio, evento (2), saudade (2)")
+	var cofre: Dictionary = p.filter(func(r): return int(r.id) == 1)[0]
+	check(int(cofre.seconds) >= 3 * 3600, "lembrete do cofre no menor limite dos ajudantes (3 h) ou depois")
+	check(str(cofre.title).contains("Cofre cheio"), "lembrete do cofre fala do cofre cheio")
+	var t := Time.get_datetime_dict_from_system()
+	var since := int(t.hour) * 3600 + int(t.minute) * 60 + int(t.second)
+	var ok_hours := true
+	var ok_gap := true
+	for r in p:
+		var hour := int(fposmod(float(since + int(r.seconds)), 86400.0) / 3600.0)
+		if hour < 8 or hour >= 22:
+			ok_hours = false
+		for q in p:
+			if q != r and absi(int(q.seconds) - int(r.seconds)) < 3600:
+				ok_gap = false
+	check(ok_hours, "nenhum lembrete entre 22h e 8h")
+	check(ok_gap, "lembretes com pelo menos 1 h entre eles")
+	GameState.state["businesses"] = [{"owned": true, "automatic": false}]
+	GameState.state.erase("liveEvent")
+	p = Reminders.plan()
+	ids = p.map(func(r): return int(r.id))
+	check(ids.has(1) and not ids.has(3), "sem ajudante: lembra de recolher; sem evento: sem aviso de evento")
+	GameState.state = saved_state
+	GameState.loaded = saved_loaded
+	GameState.daily = saved_daily
+	check(not Reminders.supported(), "no computador não há agendamento nativo")
+	return true
+
+
 func _unit_tests() -> void:
 	print("Unitários")
 	# Previsão de preço em mapas avançados: sem estouro de int64 e nunca abaixo do valor exato.
@@ -160,6 +210,7 @@ func _unit_tests() -> void:
 	check(await _i18n_tests() == true, "seção idiomas executou até o fim")
 	check(await _live_tests() == true, "seção auto-coleta ao vivo executou até o fim")
 	check(await _growth_tests() == true, "seção velocidade e retenção executou até o fim")
+	check(_reminder_tests() == true, "seção lembretes executou até o fim")
 	_sections_done += 1
 
 

@@ -2,6 +2,17 @@
 
 Também cumpre o papel de `docs/STATUS.md` citado no adendo do prompt mestre.
 
+## 2026-12-05 — Lembretes no celular (ADR 0037), versão 1.3.1
+
+- Avisos locais agendados ao sair do jogo e cancelados ao voltar: cofre cheio, prêmio diário,
+  evento comemorativo e "sua cidade sente sua falta" (2 e 5 dias). Sem madrugada (22h–8h).
+- Convite no jogo antes do pedido do sistema; opção nas Configurações.
+- iPhone: GDExtension própria `ImperioNotify` (godot-cpp 4.5); Android: `ImperioAndroid` com
+  `AlarmManager` e `POST_NOTIFICATIONS`. Os dois compilam; o AAB 1.3.1 traz o receptor e a
+  permissão; o build de desenvolvimento do iPhone embute o `ImperioNotify.framework`.
+- Testes: Godot 176 unitários (8 novos do plano de lembretes). Teste no aparelho pendente
+  (build de desenvolvimento instalado no iPhone com aviso de teste 30 s após sair).
+
 ## 2026-12-01 — 1.3.0 aprovada nas duas lojas
 
 - iOS 1.3.0 (build 22) e Android 1.3.0 (código 13) no ar. Versão mínima no servidor: 1.3.0 nas

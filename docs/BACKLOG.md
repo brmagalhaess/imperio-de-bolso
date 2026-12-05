@@ -121,6 +121,8 @@ Etapas conforme `docs/PROMPT_MESTRE_CODEX.md`. Marque `[x]` só com teste execut
 - [x] 1.3.0 aprovada nas duas lojas; `MIN_APP_VERSION_IOS/ANDROID` = 1.3.0
 - [ ] Ligar o Natal no painel (titular)
 - [ ] Arte das cidades para Carnaval, Páscoa, Festa Junina e Halloween (hoje só efeito animado)
+- [x] Lembretes no celular (ADR 0037) no código
+- [ ] Testar os lembretes no iPhone e publicar a 1.3.1 nas lojas
 - [ ] Compartilhar convite pela folha nativa do celular (hoje copia o texto)
 - [ ] V1.2b Passe de temporada e cosméticos
 - [ ] Fichas das lojas e políticas em inglês/espanhol (lançamento fora do Brasil)

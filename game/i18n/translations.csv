@@ -111,6 +111,7 @@ Auto-coleta por %s,Auto-coleta por %s,Auto-collect for %s,Autorecogida por %s
 Auto-coleta por 24 horas,Auto-coleta por 24 horas,Auto-collect for 24 hours,Recolección automática por 24 horas
 Auto-coleta por 7 dias,Auto-coleta por 7 dias,Auto-collect for 7 days,Recolección automática por 7 días
 Automático · %s,Automático · %s,Automatic · %s,Automático · %s
+"Avisamos quando o cofre dos ajudantes encher, quando o prêmio do dia chegar e nos eventos especiais. Nada de spam: no máximo um aviso por vez.","Avisamos quando o cofre dos ajudantes encher, quando o prêmio do dia chegar e nos eventos especiais. Nada de spam: no máximo um aviso por vez.","We'll let you know when your helpers' vault is full, when the daily prize arrives and during special events. No spam: one reminder at a time.","Te avisamos cuando la caja de los ayudantes se llene, cuando llegue el premio diario y en los eventos especiales. Sin spam: un aviso a la vez."
 "Balões, brincadeiras e lucro extra!","Balões, brincadeiras e lucro extra!","Balloons, games and extra profit!","¡Globos, juegos y ganancias extra!"
 Banca de Ovos de Dino,Banca de Ovos de Dino,Dino Egg Stand,Puesto de Huevos de Dino
 Banca de Pérolas,Banca de Pérolas,Pearl Stand,Puesto de Perlas
@@ -496,12 +497,16 @@ Laboratório de Robôs,Laboratório de Robôs,Robot Lab,Laboratorio de Robots
 Lanchonete Lunar,Lanchonete Lunar,Moon Diner,Cafetería Lunar
 Lava-Robôs,Lava-Robôs,Robot Wash,Lavado de Robots
 Lava-Rápido de Poeira,Lava-Rápido de Poeira,Dust Car Wash,Lavadero de Polvo
+Lembretes,Lembretes,Reminders,Recordatorios
+Lembretes ligados!,Lembretes ligados!,Reminders on!,¡Recordatorios activados!
+Lembretes no celular,Lembretes no celular,Phone reminders,Recordatorios en el móvil
 Lenda local,Lenda local,Local legend,Leyenda local
 Lenda nacional,Lenda nacional,National legend,Leyenda nacional
 Leve um negócio ao nível 10,Leve um negócio ao nível 10,Get a business to level 10,Lleva un negocio al nivel 10
 Leve um negócio ao nível 100,Leve um negócio ao nível 100,Get a business to level 100,Lleva un negocio al nivel 100
 Leve um negócio ao nível 25,Leve um negócio ao nível 25,Get a business to level 25,Lleva un negocio al nivel 25
 Leve um negócio ao nível 50,Leve um negócio ao nível 50,Get a business to level 50,Lleva un negocio al nivel 50
+Libere as notificações do Império de Bolso nos ajustes do celular.,Libere as notificações do Império de Bolso nos ajustes do celular.,Allow Pocket Empire notifications in your phone's settings.,Permite las notificaciones de Imperio de Bolsillo en los ajustes del móvil.
 Liga,Liga,League,Liga
 Liga %s,Liga %s,%s League,Liga %s
 Liga mais alta: mantenha o topo!,Liga mais alta: mantenha o topo!,Top league: stay on top!,Liga más alta: ¡mantente arriba!
@@ -524,6 +529,7 @@ Loja de Tapa-Olhos,Loja de Tapa-Olhos,Eye Patch Shop,Tienda de Parches
 Loja do Alquimista,Loja do Alquimista,Alchemist Shop,Tienda del Alquimista
 Lucro %s a cada %s,Lucro %s a cada %s,Profit %s every %s,Ganancia %s cada %s
 Lucro +%d%% em todos os mapas,Lucro +%d%% em todos os mapas,Profit +%d%% on every map,Ganancia +%d%% en todos los mapas
+Lucro +%d%% em todos os mapas durante o evento. Venha aproveitar!,Lucro +%d%% em todos os mapas durante o evento. Venha aproveitar!,Profit +%d%% on every map during the event. Come and enjoy it!,Ganancia +%d%% en todos los mapas durante el evento. ¡Ven a aprovecharlo!
 Lucro 2× em %s,Lucro 2× em %s,2× profit in %s,Ganancia 2× en %s
 MODO DE TESTE: nenhuma compra é cobrada e os anúncios são simulados.,MODO DE TESTE: nenhuma compra é cobrada e os anúncios são simulados.,TEST MODE: no purchase is charged and ads are simulated.,MODO DE PRUEBA: no se cobra ninguna compra y los anuncios son simulados.
 Magnata,Magnata,Tycoon,Magnate
@@ -597,6 +603,7 @@ Nível máximo atingido.,Nível máximo atingido.,Max level reached.,Nivel máxi
 O 1º sobe para a próxima liga,O 1º sobe para a próxima liga,1st place moves up to the next league,El 1º sube a la siguiente liga
 O anúncio não foi confirmado. Tente de novo.,O anúncio não foi confirmado. Tente de novo.,The ad wasn't confirmed. Try again.,El anuncio no se confirmó. Inténtalo de nuevo.
 O baú de hoje já foi aberto.,O baú de hoje já foi aberto.,Today's chest has already been opened.,El cofre de hoy ya se abrió.
+O evento acaba amanhã. Resgate as metas e ganhe seus diamantes!,O evento acaba amanhã. Resgate as metas e ganhe seus diamantes!,The event ends tomorrow. Claim your goals and get your gems!,El evento termina mañana. ¡Reclama tus metas y gana tus diamantes!
 O evento acabou. Volte no próximo fim de semana!,O evento acabou. Volte no próximo fim de semana!,The event is over. Come back next weekend!,El evento terminó. ¡Vuelve el próximo fin de semana!
 O evento acontece de sexta a domingo. Volte no fim de semana!,O evento acontece de sexta a domingo. Volte no fim de semana!,The event runs Friday to Sunday. Come back on the weekend!,El evento es de viernes a domingo. ¡Vuelve el fin de semana!
 Obelisco Dourado,Obelisco Dourado,Golden Obelisk,Obelisco Dorado
@@ -612,6 +619,8 @@ Os %d primeiros sobem para a próxima liga,Os %d primeiros sobem para a próxima
 Os %d últimos descem,Os %d últimos descem,The bottom %d move down,Los %d últimos bajan
 Os ajudantes coletam sozinhos enquanto você joga,Os ajudantes coletam sozinhos enquanto você joga,Helpers collect on their own while you play,Los ayudantes recogen solos mientras juegas
 Os ajudantes trabalham até %s fora de cada mapa. Volte antes para não perder nada!,Os ajudantes trabalham até %s fora de cada mapa. Volte antes para não perder nada!,Helpers work up to %s away from each map. Come back sooner so you don't miss anything!,Los ayudantes trabajan hasta %s fuera de cada mapa. ¡Vuelve antes para no perder nada!
+Os clientes estão chegando e o cofre está enchendo. Volte e recolha seus lucros!,Os clientes estão chegando e o cofre está enchendo. Volte e recolha seus lucros!,Customers keep coming and the vault is filling up. Come back and collect your profits!,Los clientes siguen llegando y la caja se está llenando. ¡Vuelve y recoge tus ganancias!
+Os clientes não param de chegar! Toque para recolher o lucro dos seus negócios.,Os clientes não param de chegar! Toque para recolher o lucro dos seus negócios.,Customers keep coming! Tap to collect your businesses' profit.,¡Los clientes no paran de llegar! Toca para recoger las ganancias de tus negocios.
 Ouro,Ouro,Gold,Oro
 Ovos de chocolate e lucro extra na Páscoa!,Ovos de chocolate e lucro extra na Páscoa!,Chocolate eggs and extra profit at Easter!,¡Huevos de chocolate y ganancias extra en Pascua!
 Pacote promocional,Pacote promocional,Promo pack,Paquete promocional
@@ -700,6 +709,7 @@ Termina em %s.","Quem faturar mais com seus negócios até domingo vence.
 Termina em %s.","Whoever earns the most with their businesses by Sunday wins.
 Ends in %s.","Quien más gane con sus negocios hasta el domingo, gana.
 Termina en %s."
+Quer um aviso no celular?,Quer um aviso no celular?,Want a reminder on your phone?,¿Quieres un aviso en el móvil?
 Quintilionário,Quintilionário,Quintillionaire,Quintillonario
 Quiosque de Coco,Quiosque de Coco,Coconut Kiosk,Quiosco de Coco
 Quiosque de Pastel,Quiosque de Pastel,Pastry Kiosk,Quiosco de Empanadas
@@ -753,6 +763,9 @@ Seu amigo ganha %d diamantes ao usar seu código. Você ganha %d diamantes quand
 "Seu carrinho já está vendendo! Quando a moeda aparecer, toque nela para coletar.","Seu carrinho já está vendendo! Quando a moeda aparecer, toque nela para coletar.","Your cart is already selling! When the coin appears, tap it to collect.","¡Tu carrito ya está vendiendo! Cuando aparezca la moneda, tócala para recoger."
 Seu código de convite,Seu código de convite,Your invite code,Tu código de invitación
 Seu novo nome,Seu novo nome,Your new name,Tu nuevo nombre
+Seu presente de hoje está esperando. Não perca a sequência!,Seu presente de hoje está esperando. Não perca a sequência!,Today's gift is waiting. Don't break your streak!,Tu regalo de hoy te espera. ¡No pierdas la racha!
+Seus ajudantes encheram o cofre e pararam de produzir. Volte para recolher o seu dinheiro!,Seus ajudantes encheram o cofre e pararam de produzir. Volte para recolher o seu dinheiro!,Your helpers filled the vault and stopped producing. Come back to collect your money!,Tus ayudantes llenaron la caja y dejaron de producir. ¡Vuelve a recoger tu dinero!
+Seus negócios continuam abertos. Venha ver quanto o seu império já ganhou!,Seus negócios continuam abertos. Venha ver quanto o seu império já ganhou!,Your businesses are still open. Come see how much your empire has earned!,Tus negocios siguen abiertos. ¡Ven a ver cuánto ha ganado tu imperio!
 "Seus negócios, moedas, diamantes, ajudantes, missões, conquistas e posição no ranking serão apagados para sempre, e o jogo recomeça do zero.
 Compras feitas na loja não são reembolsadas por aqui; o Passe VIP pode ser recuperado em ""Restaurar compras"" numa conta nova.","Seus negócios, moedas, diamantes, ajudantes, missões, conquistas e posição no ranking serão apagados para sempre, e o jogo recomeça do zero.
 Compras feitas na loja não são reembolsadas por aqui; o Passe VIP pode ser recuperado em ""Restaurar compras"" numa conta nova.","Your businesses, coins, gems, helpers, missions, achievements and leaderboard position will be erased forever, and the game starts over from scratch.
@@ -760,6 +773,7 @@ Shop purchases are not refunded here; the VIP Pass can be recovered with ""Resto
 Las compras de la tienda no se reembolsan aquí; el Pase VIP se puede recuperar en ""Restaurar compras"" en una cuenta nueva."
 Sextilionário,Sextilionário,Sextillionaire,Sextillonario
 Shopping,Shopping,Mall,Centro Comercial
+"Sim, me avise","Sim, me avise","Yes, remind me","Sí, avísame"
 Soma tempo se já estiver ativo,Soma tempo se já estiver ativo,Adds time if already active,Suma tiempo si ya está activo
 Sorveteria,Sorveteria,Ice Cream Shop,Heladería
 Spa Nuvem Fofa,Spa Nuvem Fofa,Fluffy Cloud Spa,Spa Nube Esponjosa
@@ -884,7 +898,13 @@ o reino dos pinguins,o reino dos pinguins,the Penguin Kingdom,el reino de los pi
 o reino medieval,o reino medieval,the medieval kingdom,el reino medieval
 o vale dos dinossauros,o vale dos dinossauros,Dinosaur Valley,el valle de los dinosaurios
 os anéis de Saturno,os anéis de Saturno,the Rings of Saturn,los anillos de Saturno
+Último dia: %s,Último dia: %s,Last day: %s,Último día: %s
 ≈ %s moedas na hora,≈ %s moedas na hora,≈ %s coins instantly,≈ %s monedas al instante
 ◀ Arraste para explorar as ilhas,◀ Arraste para explorar as ilhas,◀ Drag to explore the islands,◀ Arrastra para explorar las islas
 ⭐ %d estrelas de evolução,⭐ %d estrelas de evolução,⭐ %d evolution stars,⭐ %d estrellas de evolución
 ⭐ %d estrelas · lucro +%d%%,⭐ %d estrelas · lucro +%d%%,⭐ %d stars · profit +%d%%,⭐ %d estrellas · ganancia +%d%%
+🎁 Prêmio diário liberado,🎁 Prêmio diário liberado,🎁 Daily prize unlocked,🎁 Premio diario disponible
+🏙️ Sua cidade sente sua falta,🏙️ Sua cidade sente sua falta,🏙️ Your city misses you,🏙️ Tu ciudad te extraña
+👑 Seu império espera por você,👑 Seu império espera por você,👑 Your empire is waiting for you,👑 Tu imperio te espera
+💰 Cofre cheio!,💰 Cofre cheio!,💰 Vault full!,💰 ¡Caja llena!
+💰 Seu dinheiro está esperando,💰 Seu dinheiro está esperando,💰 Your money is waiting,💰 Tu dinero te espera

@@ -1045,9 +1045,26 @@ func open_settings_menu() -> void:
 	_modal.add_toggle(null, tr("Efeitos sonoros"), Audio.sfx_on, func(on: bool):
 		Audio.set_sfx_on(on)
 		Audio.play("toggle"))
+	if Reminders.supported():
+		_modal.add_toggle(null, tr("Lembretes no celular"), Reminders.enabled, func(on: bool):
+			Reminders.set_enabled(on)
+			Audio.play("toggle")
+			if on:
+				_turn_on_reminders())
 	_modal.add_option(tr("Idioma"), Lang.label(), open_language_menu)
 	_modal.add_message(null, "", tr("Versão %s") % str(ProjectSettings.get_setting("application/config/version", "0.1.0")))
 	_modal.refit()
+
+
+## Ligou os lembretes nas Configurações: pede a permissão do sistema ou explica como liberar.
+func _turn_on_reminders() -> void:
+	match await Reminders.permission():
+		0:
+			await Reminders.request_permission()
+		1:
+			show_toast(tr("Libere as notificações do Império de Bolso nos ajustes do celular."))
+			if OS.get_name() == "iOS":
+				OS.shell_open("app-settings:")
 
 
 ## Idioma (V1.2): troca na hora — a cena é recarregada para todos os textos mudarem.
@@ -1294,6 +1311,31 @@ func maybe_show_popups() -> void:
 	await maybe_show_update()
 	await maybe_show_podium()
 	await maybe_show_daily()
+	await maybe_invite_reminders()
+
+
+## Convite para os lembretes no celular (ADR 0037): explica antes do pedido do sistema, que só
+## aparece se o jogador aceitar aqui.
+func maybe_invite_reminders() -> void:
+	if not await Reminders.should_invite():
+		return
+	while _modal.visible or map_trail.visible:
+		await get_tree().create_timer(0.4).timeout
+	Reminders.mark_invited()
+	_reward_kind = "reminders"
+	_reward_cards.clear()
+	_helper_cards.clear()
+	_modal.open(tr("Lembretes"))
+	_modal.add_message(_gem_tex, tr("Quer um aviso no celular?"),
+			tr("Avisamos quando o cofre dos ajudantes encher, quando o prêmio do dia chegar e nos eventos especiais. Nada de spam: no máximo um aviso por vez."))
+	_modal.add_action(tr("Sim, me avise"), func():
+		_modal.close()
+		if await Reminders.request_permission():
+			show_toast(tr("Lembretes ligados!")))
+	_modal.add_action(tr("Agora não"), _modal.close, Style.GREY, Style.GREY_DARK)
+	_modal.refit()
+	while _modal.visible and _reward_kind == "reminders":
+		await get_tree().create_timer(0.3).timeout
 
 
 ## Ao abrir: se a loja já tem uma versão mais nova, oferece atualizar (abre a página do jogo na

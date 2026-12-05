@@ -1,0 +1,8 @@
+[configuration]
+
+entry_symbol = "imperio_notify_init"
+compatibility_minimum = 4.5
+
+[libraries]
+ios = "res://addons/ImperioNotify/bin/ImperioNotify.xcframework"
+macos.arm64 = "res://addons/ImperioNotify/bin/ImperioNotify.framework"

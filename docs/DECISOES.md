@@ -40,3 +40,4 @@
 | [0034](ADRs/0034-vinte-mapas.md) | 20 mapas e 12 negócios por mapa (234), mapa já aberto continua aberto, venda pelos 8 primeiros mapas, servidor só depois do jogo 1.1.0 nas lojas | aceita |
 | [0035](ADRs/0035-evolucao-ajudantes-temporada.md) | Mapa novo só com o atual no nível máximo, evolução ×3, ajudantes com nível, estrelas de evolução, temporada de 20 dias, desafios da semana, anúncios 10/24 h, convide amigos e mapa 2D | aceita |
 | [0036](ADRs/0036-eventos-datas-comemorativas.md) | Eventos de datas comemorativas: catálogo de 10 temas, ligados e agendados pelo painel com lembretes, lucro extra em todos os mapas, 3 metas com diamantes, arte das cidades baixada do site e efeitos animados no jogo | aceita |
+| [0037](ADRs/0037-lembretes-no-celular.md) | Lembretes no celular por notificação local (cofre cheio, prêmio do dia, evento, saudade), convite antes do pedido do sistema, plugins nativos próprios no iPhone e no Android | aceita |
